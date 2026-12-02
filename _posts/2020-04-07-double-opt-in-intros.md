@@ -6,8 +6,7 @@ date: 2020-04-07
 
 Many people have written about the concept of the double-opt-in introduction,
 so I’m not the first to this concept ( [just google
-it](https://www.google.com/search?client=safari&rls=en&q=double-opt-
-in+intro&ie=UTF-8&oe=UTF-8)) and you’ll find plenty). The basic idea is that
+it](https://www.google.com/search?client=safari&rls=en&q=double-opt-in+intro&ie=UTF-8&oe=UTF-8)) and you’ll find plenty). The basic idea is that
 both parties need to agree before an introduction is made. I think the
 benefits are pretty clear, and it’s really the only way I made introductions
 these days Usually, one party has inherently opted in since they asked for the

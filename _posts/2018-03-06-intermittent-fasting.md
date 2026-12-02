@@ -27,8 +27,7 @@ of time between some meals. This typically as the benefits of (1) reducing
 total calorie intake and (2) encouraging your body to burn stored fat instead
 of a recently eaten meal for energy. You can read a bit more about
 intermittent fasting at [Nerd
-Fitness](<https://www.nerdfitness.com/blog/a-beginners-guide-to-intermittent-
-fasting/>).
+Fitness](<https://www.nerdfitness.com/blog/a-beginners-guide-to-intermittent-fasting/>).
 
 There are lots of ways to implement intermittent fasting, but I picked a
 simple approach: I skip breakfast. That’s it. I typically eat dinner around

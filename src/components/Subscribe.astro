@@ -1,0 +1,13 @@
+---
+import { SITE } from "../data/site";
+interface Props { id?: string; label?: string }
+const { id = "subscribe-email", label = "Get new essays by email" } = Astro.props;
+---
+<form class="subscribe" action={`https://buttondown.com/api/emails/embed-subscribe/${SITE.buttondown}`} method="post">
+  <label for={id}>{label}</label>
+  <div class="subscribe-row">
+    <input type="email" name="email" id={id} placeholder="you@example.com" autocomplete="email" required />
+    <input type="hidden" name="embed" value="1" />
+    <button type="submit">Subscribe</button>
+  </div>
+</form>

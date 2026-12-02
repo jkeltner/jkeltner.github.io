@@ -1,0 +1,124 @@
+---
+// A chart drawn to SVG at build time: no charting library ships to readers.
+// Use it in an .mdx post:
+//   import Chart from "../src/components/Chart.astro";
+//   <Chart type="bar" title="..." source="..." data={[{ x: "2018", y: 30 }, ...]} />
+// Every chart also renders its numbers as a table (collapsed), for screen readers and skimmers.
+interface Point { x: string | number; y: number }
+interface Props {
+  type?: "bar" | "line";
+  title: string;
+  subtitle?: string;
+  source?: string;
+  data: Point[];
+  yLabel?: string;
+  /** Highlight one x value (e.g. the year the story is about). */
+  highlight?: string | number;
+  wide?: boolean;
+}
+const { type = "bar", title, subtitle, source, data, yLabel = "", highlight, wide = true } = Astro.props;
+
+const W = 880, H = 380, m = { t: 16, r: 16, b: 40, l: 48 };
+const iw = W - m.l - m.r, ih = H - m.t - m.b;
+const max = Math.max(...data.map((d) => d.y));
+const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000].find((s) => max / s <= 6) ?? Math.ceil(max / 6);
+const top = Math.ceil(max / step) * step;
+const ticks = Array.from({ length: top / step + 1 }, (_, i) => i * step);
+const y = (v: number) => m.t + ih - (v / top) * ih;
+const band = iw / data.length;
+const x = (i: number) => m.l + band * i + band / 2;
+const barW = Math.min(56, band * 0.66);
+const line = data.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(d.y).toFixed(1)}`).join("");
+const labelEvery = Math.ceil(data.length / 14);
+const id = `chart-${Math.abs([...title].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}`;
+---
+<figure class:list={["chart", { wide }]} aria-labelledby={`${id}-t`}>
+  <figcaption>
+    <span class="chart-title" id={`${id}-t`}>{title}</span>
+    {subtitle && <span class="chart-sub">{subtitle}</span>}
+  </figcaption>
+  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`}>
+    {ticks.map((t) => (
+      <g>
+        <line x1={m.l} x2={W - m.r} y1={y(t)} y2={y(t)} class={t === 0 ? "base" : "grid"} />
+        <text x={m.l - 10} y={y(t)} dy="0.32em" text-anchor="end" class="tick">{t}</text>
+      </g>
+    ))}
+    {yLabel && <text x={m.l} y={m.t - 4} class="tick" text-anchor="start">{yLabel}</text>}
+    {type === "line" && <path d={line} class="line" />}
+    {data.map((d, i) => (
+      <g class:list={["pt", { hi: highlight != null && String(d.x) === String(highlight) }]} tabindex="0">
+        {type === "bar"
+          ? <rect x={x(i) - barW / 2} y={y(d.y)} width={barW} height={Math.max(0, y(0) - y(d.y))} rx="2" />
+          : <circle cx={x(i)} cy={y(d.y)} r="4.5" />}
+        <rect class="hit" x={m.l + band * i} y={m.t} width={band} height={ih} />
+        <text class="val" x={x(i)} y={y(d.y) - 8} text-anchor="middle">{d.y}</text>
+        {i % labelEvery === 0 && <text x={x(i)} y={H - m.b + 22} text-anchor="middle" class="tick">{d.x}</text>}
+        <title>{`${d.x}: ${d.y}`}</title>
+      </g>
+    ))}
+  </svg>
+  {source && <p class="chart-source">Source: {source}</p>}
+  <details>
+    <summary>Show the numbers</summary>
+    <table>
+      <tbody>{data.map((d) => <tr><th scope="row">{d.x}</th><td>{d.y}</td></tr>)}</tbody>
+    </table>
+  </details>
+</figure>
+
+<style>
+  .chart {
+    margin: 2.25em 0;
+    font-family: var(--sans);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    padding: 1.25rem 1.25rem 1rem;
+  }
+  figcaption {
+    display: grid;
+    gap: 0.2rem;
+    margin-bottom: 0.75rem;
+  }
+  .chart-title {
+    font-weight: 700;
+    font-size: var(--s-21);
+    line-height: 1.25;
+  }
+  .chart-sub,
+  .chart-source {
+    font-size: var(--s-14);
+    color: var(--slate);
+  }
+  .chart-source {
+    margin: 0.5rem 0 0;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .grid { stroke: var(--rule); stroke-width: 1; }
+  .base { stroke: var(--ink); stroke-width: 1.5; }
+  .tick { font-size: 13px; fill: var(--slate); font-variant-numeric: tabular-nums; }
+  .pt rect:not(.hit), .pt circle { fill: #9aa6f2; transition: fill 120ms; }
+  .pt.hi rect:not(.hit), .pt.hi circle { fill: var(--ultra); }
+  .line { fill: none; stroke: var(--ultra); stroke-width: 2.5; }
+  .hit { fill: transparent; }
+  .val { font-size: 13px; font-weight: 650; fill: var(--ink); opacity: 0; transition: opacity 120ms; }
+  .pt.hi .val { opacity: 1; }
+  .pt:hover rect:not(.hit), .pt:focus rect:not(.hit), .pt:hover circle, .pt:focus circle { fill: var(--ultra-deep); }
+  .pt:hover .val, .pt:focus .val { opacity: 1; }
+  .pt:focus { outline: none; }
+  .pt:focus-visible rect:not(.hit) { stroke: var(--ink); stroke-width: 2; }
+  details {
+    margin-top: 0.6rem;
+    font-size: var(--s-14);
+    color: var(--slate);
+  }
+  summary { cursor: pointer; }
+  table { margin-top: 0.5rem; border-collapse: collapse; }
+  th, td { padding: 0.15rem 1rem 0.15rem 0; text-align: left; font-weight: 400; font-variant-numeric: tabular-nums; }
+</style>

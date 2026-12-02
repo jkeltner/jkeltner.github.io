@@ -14,8 +14,7 @@ Rapportive was eventually purchased by LinkedIn. LinkedIn just [launched
 Intro,](http://blog.linkedin.com/2013/10/23/announcing-linkedin-intro/)
 essentially Rapportive for the iPhone. Their engineering team also wrote a
 [blog post titled “Doing the
-impossible”](http://engineering.linkedin.com/mobile/linkedin-intro-doing-
-impossible-ios) about the effort to launch Intro, and it really highlights the
+impossible”](http://engineering.linkedin.com/mobile/linkedin-intro-doing-impossible-ios) about the effort to launch Intro, and it really highlights the
 advantages of the web as a developer ecosystem versus the current mobile
 environment.
 

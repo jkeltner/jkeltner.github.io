@@ -1,46 +1,53 @@
-# Jeff Keltner's Blog
+# Jeff Keltner's site
 
-Personal blog hosted on GitHub Pages using Jekyll.
+jeffkeltner.com: a static site built with **Astro** and deployed to GitHub Pages by GitHub Actions.
 
-## Build & Serve
+## Build & serve
 
 ```bash
-script/server          # wrapper script
-bundle exec jekyll serve  # direct command
+npm install
+npm run dev          # http://localhost:4321, shows drafts and future posts
+npm run build        # production build into dist/ (what deploys)
+npm run check-urls   # after a build: every live URL and feed id still exists
 ```
 
-Site available at `http://localhost:4000` after building.
+Node 22.12+.
 
-## Theme
+## Where things live
 
-- **Minima 3.0** via `remote_theme: jekyll/minima`
-- Skin: `classic` (light)
-- Customization hooks:
-  - `_sass/minima/custom-variables.scss` — override Minima variables (fonts, colors, widths)
-  - `_sass/minima/custom-styles.scss` — custom CSS rules
-  - `_includes/custom-head.html` — inject into `<head>` (e.g., Google Fonts)
+- `_posts/` — essays, named `YYYY-MM-DD-slug.md` (or `.mdx` for posts with charts or components)
+- `src/data/site.ts` — homepage content: intro, podcasts, social links
+- `src/pages/` — homepage, post route (`[year]/[month]/[day]/[slug].astro`), archive, about, search, feed
+- `src/components/Chart.astro` — build-time SVG charts for `.mdx` posts
+- `src/styles/global.css` — design tokens and essay typography
+- `public/` — served as is (`assets/images/`, `CNAME`)
 
-## Key Directories
+## Posts
 
-- `_posts/` — blog posts, named `YYYY-MM-DD-title.md`
-- `_includes/` — HTML partials (overrides theme defaults)
-- `_sass/minima/` — SCSS customization files
-- `assets/images/` — static images (headshot, etc.)
+Front matter:
+
+```yaml
+---
+layout: post            # .md only; leave it out of .mdx (Astro reads it as a file to import)
+title: "Title"
+date: 2026-10-21 10:00:00 -0700   # PDT is -0700, PST is -0800
+draft: true             # optional: preview only, never built for the live site
+description: "..."      # optional: social/search summary (default: first paragraph)
+---
+```
+
+- Excerpt marker after the first paragraph: `<!--more-->` in `.md`, `{/* more */}` in `.mdx` (MDX can't hold HTML comments).
+- URL: `https://jeffkeltner.com/YYYY/MM/DD/<slug>.html`, dated in UTC. Keep publish times before 5 pm Pacific so it matches the filename date.
+- Charts: in an `.mdx` post, `import Chart from "../src/components/Chart.astro";` then `<Chart type="bar" title="..." source="..." data={[{ x: "2018", y: 30 }]} />`.
+
+## Feed and email
+
+`/feed.xml` is an Atom feed shaped like jekyll-feed's. Buttondown emails each new entry. Entry `<id>`s are the post URL without `.html`, exactly as Jekyll made them: don't change that format, or Buttondown may re-send old essays.
 
 ## Deployment
 
-Push to `main` branch. GitHub Pages builds and deploys automatically.
+Push to `main`. `.github/workflows/site.yml` builds and deploys. It also runs daily and after each show's release day, so new podcast episodes reach the homepage (episodes come from the shows' RSS feeds at build time; a feed that fails leaves its panel without episodes instead of failing the build).
 
 ### Scheduling a post
 
-Commit the post to `main` ahead of time with a full timestamp and offset in its front matter:
-
-```yaml
-date: 2026-10-21 10:00:00 -0700   # PDT is -0700, PST is -0800
-```
-
-Jekyll hides it (`future: false`) until a build runs after that time. The **Publish scheduled posts** workflow (`.github/workflows/publish-scheduled.yml`, every 15 min) runs `script/publish-due-posts`: when a post's time has passed in the last 3 hours and its URL isn't live, it requests a Pages build and waits for `https://jeffkeltner.com/YYYY/MM/DD/<slug>.html` to return 200. A failed run means a scheduled post did not go live. Keep publish times before 5 pm Pacific so the URL date (computed in UTC) matches the filename date. Manual run: Actions → Publish scheduled posts → Run workflow (`dry_run` to just report, `force` to rebuild now).
-
-## Config
-
-`_config.yml` — site title, author info, social links, theme settings, plugins (jekyll-feed, jekyll-seo-tag).
+Commit the post to `main` with a future `date` (full timestamp and offset). Builds leave it out until its time passes. **Publish scheduled posts** (`.github/workflows/publish-scheduled.yml`) runs `script/publish-due-posts`: when a post's time has passed in the last 72 hours and its URL isn't live, it starts `site.yml` and waits for the URL to return 200. GitHub runs that schedule late or skips it, so a post can go live late; the wide window means it still goes live. Manual run: Actions → Publish scheduled posts → Run workflow (`dry_run` to report, `force` to rebuild now), or `gh workflow run site.yml`.

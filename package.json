@@ -1,0 +1,23 @@
+{
+  "name": "jeffkeltner-site",
+  "private": true,
+  "type": "module",
+  "description": "jeffkeltner.com: essays from _posts/, plus podcast episodes pulled from the shows' RSS feeds at build time",
+  "scripts": {
+    "dev": "SITE_PREVIEW=1 astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check-urls": "node script/check-urls.mjs"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/sitemap": "^3.7.7",
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "astro": "^7.4.14",
+    "fast-xml-parser": "^5.12.1"
+  }
+}

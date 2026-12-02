@@ -1,0 +1,402 @@
+---
+import Base from "../layouts/Base.astro";
+import Subscribe from "../components/Subscribe.astro";
+import { SITE } from "../data/site";
+import { getPosts, pathOf, teaser, fmtDate, readingMinutes } from "../lib/posts";
+import { getShows } from "../lib/podcasts";
+
+const posts = await getPosts();
+const shows = await getShows();
+const [featured, ...recent] = posts;
+
+// "Lately": the newest few things across essays and both shows, newest first.
+type Row = { date: Date; kind: string; color: string; title: string; url: string; detail?: string };
+const lately: Row[] = [
+  ...posts.slice(0, 3).map((p) => ({
+    date: p.data.date, kind: "Essay", color: "var(--ultra)", title: p.data.title, url: pathOf(p),
+  })),
+  ...shows.flatMap((s) =>
+    s.episodes.slice(0, 2).map((e) => ({
+      date: e.date, kind: s.name, color: s.bg, title: e.title, url: e.url,
+      detail: e.number ? `Episode ${e.number}` : undefined,
+    })),
+  ),
+]
+  .sort((a, b) => b.date.getTime() - a.date.getTime())
+  .slice(0, 5);
+
+const short = (d: Date) => fmtDate(d, { month: "short", day: "numeric" });
+---
+<Base>
+  <section class="hero wrap" aria-labelledby="name">
+    <h1 id="name" class="name">Jeff Keltner</h1>
+    <div class="hero-grid">
+      <div class="intro">
+        <img class="headshot" src={SITE.headshot} alt="" width="112" height="112" />
+        <p class="intro-text">{SITE.intro}</p>
+        <Subscribe id="hero-email" />
+      </div>
+      <div class="lately">
+        <h2 class="lately-title">Lately</h2>
+        <ol class="lately-list">
+          {lately.map((r) => (
+            <li>
+              <time datetime={r.date.toISOString()}>{short(r.date)}</time>
+              <span class="kind"><span class="swatch" style={`background:${r.color}`} aria-hidden="true"></span>{r.kind}</span>
+              <a href={r.url}>{r.title}</a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wrap" id="podcasts" aria-labelledby="podcasts-title">
+    <div class="section-head"><h2 id="podcasts-title">Podcasts</h2></div>
+    <div class="shows">
+      {shows.map((s) => {
+        const [latest, ...older] = s.episodes;
+        return (
+          <article class="show" style={`--bg:${s.bg};--fg:${s.fg};--muted:${s.muted}`}>
+            <div class="show-top">
+              {s.image && <img class="art" src={s.image} alt={`${s.name} cover art`} width="132" height="132" loading="lazy" />}
+              <div>
+                <h3><a href={s.site}>{s.name}</a></h3>
+                <p class="show-meta">{s.cadence}, {s.cohost}</p>
+              </div>
+            </div>
+            <p class="show-blurb">{s.blurb}</p>
+            {latest && (
+              <div class="episodes">
+                <a class="ep-latest" href={latest.url}>
+                  <span class="ep-label">Newest episode</span>
+                  <span class="ep-title">{latest.title}</span>
+                  <span class="ep-meta">{fmtDate(latest.date)}{latest.minutes ? `, ${latest.minutes} min` : ""}</span>
+                </a>
+                {older.length > 0 && (
+                  <ul class="ep-older">
+                    {older.slice(0, 2).map((e) => (
+                      <li><a href={e.url}>{e.title}</a> <span>{short(e.date)}</span></li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+            <p class="listen">
+              Listen on {s.listen.map((l, i) => (
+                <>{i > 0 && (i === s.listen.length - 1 ? " or " : ", ")}<a href={l.url}>{l.name}</a></>
+              ))}
+            </p>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="section wrap" id="writing" aria-labelledby="writing-title">
+    <div class="section-head">
+      <h2 id="writing-title">Writing</h2>
+      <a href="/archive/">All {posts.length} essays</a>
+    </div>
+    <div class="writing">
+      {featured && (
+        <article class="featured">
+          <p class="featured-meta">
+            <time datetime={featured.data.date.toISOString()}>{fmtDate(featured.data.date)}</time>
+            <span>{readingMinutes(featured)} min read</span>
+          </p>
+          <h3><a href={pathOf(featured)}>{featured.data.title}</a></h3>
+          <p class="featured-teaser">{teaser(featured, 340)}</p>
+          <a class="button" href={pathOf(featured)}>Read the essay</a>
+        </article>
+      )}
+      <ol class="recent">
+        {recent.slice(0, 7).map((p) => (
+          <li>
+            <a href={pathOf(p)}>{p.data.title}</a>
+            <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date, { month: "short", year: "numeric" })}</time>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+</Base>
+
+<style>
+  /* ---------- hero ---------- */
+  .hero {
+    padding-top: clamp(1.5rem, 5vw, 4rem);
+  }
+  .name {
+    margin: 0 0 clamp(1.5rem, 4vw, 3rem);
+    font-size: clamp(3.4rem, 12.6vw, 10.5rem);
+    font-weight: 820;
+    font-stretch: 125%;
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+    color: var(--ultra);
+    animation: settle 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
+  }
+  @keyframes settle {
+    from {
+      font-stretch: 62%;
+      letter-spacing: 0.02em;
+      opacity: 0.2;
+    }
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .intro {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .headshot {
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .intro-text {
+    margin: 0;
+    font-size: var(--s-21);
+    line-height: 1.45;
+    max-width: 30rem;
+  }
+
+  .lately-title {
+    margin: 0 0 0.5rem;
+    font-size: var(--s-16);
+    font-weight: 650;
+    color: var(--slate);
+  }
+  .lately-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .lately-list li {
+    display: grid;
+    grid-template-columns: 4.25rem 9.5rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    align-items: baseline;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .lately-list time,
+  .kind {
+    font-size: var(--s-14);
+    color: var(--slate);
+    font-variant-numeric: tabular-nums;
+  }
+  .kind {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink);
+    font-weight: 550;
+  }
+  .swatch {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 2px;
+    flex: none;
+  }
+  .lately-list a {
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    line-height: 1.3;
+  }
+  .lately-list a:hover {
+    color: var(--ultra);
+    text-decoration: underline;
+  }
+
+  /* ---------- podcasts ---------- */
+  .shows {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr));
+    gap: 1.5rem;
+  }
+  .show {
+    background: var(--bg);
+    color: var(--fg);
+    border-radius: 10px;
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .show a {
+    color: var(--fg);
+  }
+  .show-top {
+    display: flex;
+    gap: 1.25rem;
+    align-items: center;
+  }
+  .art {
+    width: 132px;
+    height: 132px;
+    border-radius: 6px;
+    flex: none;
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.15);
+  }
+  .show h3 {
+    margin: 0;
+    font-size: var(--s-36);
+    font-weight: 800;
+    font-stretch: 115%;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .show h3 a {
+    text-decoration: none;
+  }
+  .show-meta {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: var(--s-16);
+  }
+  .show-blurb {
+    margin: 0;
+    font-size: var(--s-18);
+    line-height: 1.5;
+  }
+  .episodes {
+    border-top: 1px solid color-mix(in srgb, var(--fg) 25%, transparent);
+    padding-top: 1.1rem;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .ep-latest {
+    display: grid;
+    gap: 0.2rem;
+    text-decoration: none;
+  }
+  .ep-label,
+  .ep-meta {
+    font-size: var(--s-14);
+    color: var(--muted);
+  }
+  .ep-title {
+    font-size: var(--s-21);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+  .ep-latest:hover .ep-title {
+    text-decoration: underline;
+  }
+  .ep-older {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+    font-size: var(--s-16);
+  }
+  .ep-older span {
+    color: var(--muted);
+    font-size: var(--s-14);
+    white-space: nowrap;
+  }
+  .listen {
+    margin: auto 0 0;
+    font-size: var(--s-16);
+    color: var(--muted);
+  }
+
+  /* ---------- writing ---------- */
+  .writing {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .featured h3 {
+    margin: 0.4rem 0 1rem;
+    font-size: clamp(2rem, 4vw, var(--s-48));
+    font-weight: 780;
+    font-stretch: 108%;
+    letter-spacing: -0.02em;
+    line-height: 1.04;
+  }
+  .featured h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .featured h3 a:hover {
+    color: var(--ultra);
+  }
+  .featured-meta {
+    margin: 0;
+    display: flex;
+    gap: 1.25rem;
+    font-size: var(--s-14);
+    color: var(--slate);
+  }
+  .featured-teaser {
+    margin: 0 0 1.5rem;
+    font-family: var(--serif);
+    font-size: var(--s-21);
+    line-height: 1.55;
+    max-width: 34em;
+  }
+  .recent {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .recent li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .recent a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+    line-height: 1.3;
+  }
+  .recent a:hover {
+    color: var(--ultra);
+    text-decoration: underline;
+  }
+  .recent time {
+    font-size: var(--s-14);
+    color: var(--slate);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid,
+    .writing {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 520px) {
+    .lately-list li {
+      grid-template-columns: 4rem minmax(0, 1fr);
+    }
+    .lately-list li a {
+      grid-column: 1 / -1;
+    }
+    .show-top {
+      align-items: flex-start;
+    }
+    .art {
+      width: 88px;
+      height: 88px;
+    }
+  }
+</style>

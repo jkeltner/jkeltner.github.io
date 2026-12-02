@@ -44,8 +44,7 @@ the question, because you don’t know what answer you’re going to get.
 
 Sure, when you ask the question you might get a “no.” It happens. But if you
 don’t ask the question you will **-never-** get a “yes”. As Mark Suster [has
-said](http://www.bothsidesofthetable.com/2013/05/15/the-one-word-that-
-shouldnt-exist-in-an-entrepreneurs-vocabulary/) “You Don’t Ask, You Don’t
+said](http://www.bothsidesofthetable.com/2013/05/15/the-one-word-that-shouldnt-exist-in-an-entrepreneurs-vocabulary/) “You Don’t Ask, You Don’t
 Get.” And at least a “no” lets you know where you stand and allows you to ask
 why and start addressing the underlying issues (or move on if there is no way
 to get to “yes”). But you will be shocked how often just asking for what you

@@ -30,9 +30,7 @@ is the best way to play the game!). Since I’ve tried a few iterations and bags
 and clubs, and figured I’d share what was working for me in case it’s helpful
 for anyone else.
 
-For the bag, I’m using a [Champkey stand bag](https://www.amazon.com/Champkey-
-Lightweight-Golf-Stand-
-Bag/dp/B08395H4WF/ref=sr-1-1?dchild=1&keywords=champkey%20golf%20bag&qid=1609916361&sr=8-1).
+For the bag, I’m using a [Champkey stand bag](https://www.amazon.com/Champkey-Lightweight-Golf-Stand-Bag/dp/B08395H4WF/ref=sr-1-1?dchild=1&keywords=champkey%20golf%20bag&qid=1609916361&sr=8-1).
 While I don’t totally love it, it is the best quality bag of this size/type
 that I’ve found. If you’ve found a better one, let me know!
 

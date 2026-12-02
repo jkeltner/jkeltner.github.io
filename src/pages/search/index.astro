@@ -1,0 +1,114 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+<Base title="Search" description="Search Jeff Keltner's essays." nav="search">
+  <div class="wrap search">
+    <h1>Search</h1>
+    <form role="search" onsubmit="return false">
+      <label for="q" class="visually-hidden">Search essays</label>
+      <input id="q" type="search" placeholder="Search essays" autocomplete="off" autofocus />
+    </form>
+    <p id="status" class="status" aria-live="polite"></p>
+    <ol id="results"></ol>
+  </div>
+</Base>
+
+<script>
+  type Doc = { title: string; url: string; date: string; excerpt: string; content: string };
+  const input = document.getElementById("q") as HTMLInputElement;
+  const list = document.getElementById("results")!;
+  const status = document.getElementById("status")!;
+  let docs: Doc[] = [];
+
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+  function search(q: string) {
+    const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) { list.innerHTML = ""; status.textContent = ""; return; }
+    const hits = docs
+      .map((d) => {
+        const t = d.title.toLowerCase(), c = d.content.toLowerCase();
+        let score = 0;
+        for (const term of terms) {
+          const inTitle = t.includes(term), inBody = c.includes(term);
+          if (!inTitle && !inBody) return { d, score: 0 };
+          score += (inTitle ? 10 : 0) + (inBody ? 1 + Math.min(5, c.split(term).length - 1) * 0.2 : 0);
+        }
+        return { d, score };
+      })
+      .filter((h) => h.score > 0)
+      .sort((a, b) => b.score - a.score);
+    status.textContent = hits.length ? `${hits.length} essay${hits.length === 1 ? "" : "s"} mention “${q}”` : `No essays mention “${q}”. Try a shorter or different word.`;
+    list.innerHTML = hits
+      .map(({ d }) => `<li><a href="${d.url}">${esc(d.title)}</a><span>${esc(d.date)}</span><p>${esc(d.excerpt.slice(0, 220))}${d.excerpt.length > 220 ? "…" : ""}</p></li>`)
+      .join("");
+  }
+
+  fetch("/search.json").then((r) => r.json()).then((data: Doc[]) => {
+    docs = data;
+    const q = new URLSearchParams(location.search).get("q");
+    if (q) input.value = q;
+    search(input.value);
+  });
+  input.addEventListener("input", () => search(input.value));
+</script>
+
+<style>
+  .search {
+    max-width: calc(44rem + 2 * var(--gutter));
+    padding-top: clamp(2rem, 6vw, 4rem);
+  }
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 800;
+    font-stretch: 120%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--ultra);
+  }
+  input {
+    width: 100%;
+    font: inherit;
+    font-size: var(--s-21);
+    padding: 0.8rem 1rem;
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .status {
+    color: var(--slate);
+    font-size: var(--s-16);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  ol :global(li) {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  ol :global(a) {
+    font-weight: 650;
+    color: var(--ink);
+    font-size: var(--s-21);
+    text-decoration: none;
+  }
+  ol :global(a:hover) {
+    color: var(--ultra);
+    text-decoration: underline;
+  }
+  ol :global(span) {
+    margin-left: 0.75rem;
+    color: var(--slate);
+    font-size: var(--s-14);
+  }
+  ol :global(p) {
+    margin: 0.35rem 0 0;
+    color: var(--slate);
+    font-family: var(--serif);
+    font-size: var(--s-18);
+  }
+</style>

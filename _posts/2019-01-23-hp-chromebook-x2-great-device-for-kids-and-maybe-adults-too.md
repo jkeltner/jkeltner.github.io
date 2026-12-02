@@ -4,8 +4,7 @@ title: HP Chromebook x2 — Great Device for Kids (and maybe adults too)
 date: 2019-01-23
 ---
 
-images-1.medium.com/max/800/0*cqZgBLTs2LxPSKpi)![](https://cdn-
-images-1.medium.com/max/800/0*14zGlLEzc9gxFwnq)
+images-1.medium.com/max/800/0*cqZgBLTs2LxPSKpi)![](https://cdn-images-1.medium.com/max/800/0*14zGlLEzc9gxFwnq)
 
 <!--more-->
 For Christmas, Santa brought my two boys an HP Chromebook x2 and so far the

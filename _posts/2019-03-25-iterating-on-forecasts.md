@@ -23,8 +23,7 @@ ongoing, iterative process where our accuracy and precision both continue to
 improve over time.
 
 I recently read the book [Superforecasting: The Art and Science of
-Prediction](https://www.amazon.com/Superforecasting-Science-Prediction-Philip-
-Tetlock/dp/0804136718) based on a recommendation from Upstart’s Head of
+Prediction](https://www.amazon.com/Superforecasting-Science-Prediction-Philip-Tetlock/dp/0804136718) based on a recommendation from Upstart’s Head of
 Growth, Jungwon Byun and it has really helped me think through this issue and
 get better about making forecasts — and holding myself accountable for
 accurately assessing them and continually improving them over time. If your

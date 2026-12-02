@@ -14,8 +14,7 @@ by how much I enjoy podcasts.
 <!--more-->
 One thing that’s really helped me get through a lot of content is having a
 podcast app that allows me to listen to podcasts at a higher speed. I
-currently use [Overcast](https://itunes.apple.com/us/app/overcast-podcast-
-player/id888422857?ls=1&mt=8&at=11lIuy&ct=site-frontpage) and love their
+currently use [Overcast](https://itunes.apple.com/us/app/overcast-podcast-player/id888422857?ls=1&mt=8&at=11lIuy&ct=site-frontpage) and love their
 execution that has both a smart speed feature (skipping music, silence, etc)
 and basic speed up. I’m currently listening at 2X with Smart Speed and it
 comes out to like 2.5X much of the time. That lets me get through an our long

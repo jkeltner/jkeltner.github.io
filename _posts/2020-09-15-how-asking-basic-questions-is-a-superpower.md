@@ -18,8 +18,7 @@ certainly have — and not asking those questions is one of my biggest regrets.
 
 I took far too long to learn this lesson. I have been fortunate in my career
 to have tremendous opportunities which sometimes left my in jobs where I’ve
-been “ [punching above my weight class](https://bothsidesofthetable.com/whom-
-should-you-hire-at-a-startup-bc47cac70e49) “. However, that also meant that
+been “ [punching above my weight class](https://bothsidesofthetable.com/whom-should-you-hire-at-a-startup-bc47cac70e49) “. However, that also meant that
 sometimes I was younger or less experienced than other people in the room. And
 when a topic came up that I didn’t understand, I would be worried that I
 didn’t know something that I was supposed to know. So I wouldn’t ask the

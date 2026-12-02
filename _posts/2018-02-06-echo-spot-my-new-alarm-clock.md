@@ -10,9 +10,7 @@ and one Google Home (though to be fair, the [Google
 Home](https://store.google.com/us/product/google-home) has spent the last few
 weeks in a drawer, sorry Rishi…). I can’t say there was any obvious reason
 that I needed a new “smart home device” (and I hate the phrase), but I was
-intrigued by the new [Amazon Echo Spot](https://www.amazon.com/Amazon-VN94DQ-
-Echo-Spot-
-White/dp/B073SRJD46/ref=sr-1-2?ie=UTF8&qid=1517926139&sr=8-2&keywords=echo+spot)
+intrigued by the new [Amazon Echo Spot](https://www.amazon.com/Amazon-VN94DQ-Echo-Spot-White/dp/B073SRJD46/ref=sr-1-2?ie=UTF8&qid=1517926139&sr=8-2&keywords=echo+spot)
 and some of the positive review it received, so I recently got one of those
 for my bedroom.
 

@@ -1,0 +1,119 @@
+---
+import { render } from "astro:content";
+import Base from "../../../../layouts/Base.astro";
+import Subscribe from "../../../../components/Subscribe.astro";
+import { getPosts, paramsOf, pathOf, teaser, fmtDate, readingMinutes, type Post } from "../../../../lib/posts";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post, i) => ({
+    params: paramsOf(post),
+    props: { post, more: posts.filter((_, j) => j !== i).slice(0, 3) },
+  }));
+}
+
+const { post, more } = Astro.props as { post: Post; more: Post[] };
+const { Content } = await render(post);
+const description = post.data.description ?? teaser(post, 200);
+---
+<Base title={post.data.title} description={description} image={post.data.image} article={{ published: post.data.date }} nav="writing">
+  <article class="post wrap">
+    <header class="post-head">
+      <h1>{post.data.title}</h1>
+      <p class="post-meta">
+        <time datetime={post.data.date.toISOString()}>{fmtDate(post.data.date, { month: "long", day: "numeric", year: "numeric" })}</time>
+        <span>{readingMinutes(post)} min read</span>
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+    <aside class="post-end">
+      <Subscribe id="post-email" label="Get the next essay by email" />
+    </aside>
+  </article>
+
+  {more.length > 0 && (
+    <section class="wrap more" aria-labelledby="more-title">
+      <h2 id="more-title">More essays</h2>
+      <ul>
+        {more.map((p) => (
+          <li>
+            <a href={pathOf(p)}>{p.data.title}</a>
+            <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date)}</time>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</Base>
+
+<style>
+  .post,
+  .more {
+    max-width: calc(34 * 1.3125rem + 2 * var(--gutter));
+  }
+  .post-head {
+    padding: clamp(2rem, 6vw, 4.5rem) 0 2rem;
+  }
+  .post-head h1 {
+    margin: 0;
+    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+    font-weight: 780;
+    font-stretch: 108%;
+    letter-spacing: -0.025em;
+    line-height: 1.02;
+    text-wrap: balance;
+  }
+  .post-meta {
+    margin: 1.1rem 0 0;
+    display: flex;
+    gap: 1.25rem;
+    color: var(--slate);
+    font-size: var(--s-16);
+  }
+  .post-end {
+    margin-top: 3.5rem;
+    padding: 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+  .more {
+    margin-top: 3.5rem;
+  }
+  .more h2 {
+    font-size: var(--s-24);
+    font-weight: 720;
+    font-stretch: 108%;
+    margin: 0 0 0.75rem;
+  }
+  .more ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 2px solid var(--ink);
+  }
+  .more li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .more a {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .more a:hover {
+    color: var(--ultra);
+    text-decoration: underline;
+  }
+  .more time {
+    color: var(--slate);
+    font-size: var(--s-14);
+    white-space: nowrap;
+  }
+</style>

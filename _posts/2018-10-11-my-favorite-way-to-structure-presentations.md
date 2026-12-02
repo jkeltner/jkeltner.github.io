@@ -27,6 +27,5 @@ And it still works very well for in-person presentations.
 If you’re working on a presentation — I highly encourage you to give it a try.
 
 If you want to dig into presentations in more detail, check out my post[
-Giving Great Presentations](https://jeffkeltner.com/giving-great-
-presentations/)
+Giving Great Presentations](https://jeffkeltner.com/giving-great-presentations/)
 

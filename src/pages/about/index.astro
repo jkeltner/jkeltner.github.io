@@ -1,0 +1,67 @@
+---
+import Base from "../../layouts/Base.astro";
+import { SITE, SHOWS } from "../../data/site";
+---
+<Base title="About" description="Jeff Keltner co-hosts What the AI?! and Backbone, advises startups, and was a founding team member at Upstart." nav="about">
+  <div class="wrap about">
+    <img class="photo" src={SITE.headshot} alt="Jeff Keltner" width="200" height="200" />
+    <div>
+      <h1>About</h1>
+      <div class="prose">
+        <p>
+          Jeff co-hosts two podcasts: <a href={SHOWS[0].site}><em>What the AI?!</em></a>, a weekly look at AI news for business
+          leaders, and <a href={SHOWS[1].site}><em>Backbone</em></a>, a monthly history of how technologies go from breakthrough
+          to built-in. He also advises startups.
+        </p>
+        <p>
+          Jeff was a founding team member at <strong>Upstart</strong>, the leading AI lending marketplace, where he led business
+          development, strategic partnerships, and new initiatives. He also served as the host of the weekly podcast
+          <em>Leaders in Lending</em>.
+        </p>
+        <p>
+          Prior to joining Upstart, Jeff spent six years at <strong>Google</strong> where he helped launch what has become the
+          Google Cloud business. He spent several years in sales at IBM and was a founding engineer and lead UI developer at SSB
+          Technologies (now Level Access).
+        </p>
+        <p>Jeff holds a BS in Computer Systems Engineering from Stanford University.</p>
+        <p>
+          Want to get in touch? Reach out on <a href="https://www.linkedin.com/in/jeffkeltner">LinkedIn</a>.
+        </p>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 5vw, 4rem);
+    padding-top: clamp(2rem, 6vw, 4rem);
+    max-width: calc(62rem + 2 * var(--gutter));
+  }
+  .photo {
+    border-radius: 50%;
+    width: 200px;
+    height: 200px;
+    object-fit: cover;
+  }
+  h1 {
+    margin: 0 0 1.25rem;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 800;
+    font-stretch: 120%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--ultra);
+  }
+  @media (max-width: 680px) {
+    .about {
+      grid-template-columns: 1fr;
+    }
+    .photo {
+      width: 128px;
+      height: 128px;
+    }
+  }
+</style>

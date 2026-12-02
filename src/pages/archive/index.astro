@@ -1,0 +1,94 @@
+---
+import Base from "../../layouts/Base.astro";
+import { getPosts, pathOf, fmtDate } from "../../lib/posts";
+
+const posts = await getPosts();
+const years = Map.groupBy(posts, (p) => p.data.date.getUTCFullYear());
+---
+<Base title="Writing" description={`All ${posts.length} essays by Jeff Keltner.`} nav="writing">
+  <div class="wrap archive">
+    <h1>Writing</h1>
+    <p class="lede">{posts.length} essays since {posts.at(-1)?.data.date.getUTCFullYear()}, newest first.</p>
+    {[...years].map(([year, items]) => (
+      <section aria-labelledby={`y${year}`}>
+        <h2 id={`y${year}`}>{year}</h2>
+        <ol>
+          {items.map((p) => (
+            <li>
+              <time datetime={p.data.date.toISOString()}>{fmtDate(p.data.date, { month: "short", day: "numeric" })}</time>
+              <a href={pathOf(p)}>{p.data.title}</a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+  .archive {
+    max-width: calc(48rem + 2 * var(--gutter));
+    padding-top: clamp(2rem, 6vw, 4rem);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    font-weight: 800;
+    font-stretch: 120%;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    color: var(--ultra);
+  }
+  .lede {
+    color: var(--slate);
+    margin: 0.75rem 0 2.5rem;
+  }
+  section {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 0 1rem;
+    border-top: 2px solid var(--ink);
+    padding: 0.9rem 0 1.5rem;
+  }
+  h2 {
+    margin: 0;
+    font-size: var(--s-24);
+    font-weight: 750;
+    font-stretch: 112%;
+    font-variant-numeric: tabular-nums;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 4.25rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+    padding: 0.3rem 0;
+  }
+  time {
+    font-size: var(--s-14);
+    color: var(--slate);
+    font-variant-numeric: tabular-nums;
+  }
+  a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 550;
+  }
+  a:hover {
+    color: var(--ultra);
+    text-decoration: underline;
+  }
+  @media (max-width: 560px) {
+    section {
+      grid-template-columns: 1fr;
+    }
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+  }
+</style>

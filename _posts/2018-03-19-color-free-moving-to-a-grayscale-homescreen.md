@@ -6,8 +6,7 @@ date: 2018-03-19
 
 As I recently wrote, [I have begun listening to more
 podcasts](https://medium.com/@jkeltner/my-new-podcast-habit-73b9859693d5). On
-a recent episode of the [Ezra Klein Show](https://www.vox.com/ezra-klein-show-
-podcast) I heard guest Tristan Harris mention that he has his phone home
+a recent episode of the [Ezra Klein Show](https://www.vox.com/ezra-klein-show-podcast) I heard guest Tristan Harris mention that he has his phone home
 screen in a grayscale mode. The basic theory is that the color in your phone
 is part of what draws you in and psychologically causes you to engage with the
 apps on your phone. There’s no question that our phones are well (and

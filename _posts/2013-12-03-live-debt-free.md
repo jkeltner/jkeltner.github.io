@@ -37,6 +37,5 @@ not only helps them personally — but helps to grow the economy as a whole. I
 hope that Upstart can help people make the best choices for their long-term
 success and live debt free.
 
--* Stats from-[ -CreditCards.com-](http://www.creditcards.com/credit-card-
-news/credit-card-industry-facts-personal-debt-statistics-1276.php)
+-* Stats from-[ -CreditCards.com-](http://www.creditcards.com/credit-card-news/credit-card-industry-facts-personal-debt-statistics-1276.php)
 

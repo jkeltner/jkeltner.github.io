@@ -4,8 +4,7 @@ title: Writing to Think
 date: 2023-04-19
 ---
 
-I [recently announced](https://www.linkedin.com/posts/jeffkeltner-after-more-
-than-a-decade-of-amazing-experiences-activity-7050209127691677696-GFPm) that I
+I [recently announced](https://www.linkedin.com/posts/jeffkeltner-after-more-than-a-decade-of-amazing-experiences-activity-7050209127691677696-GFPm) that I
 was stepping back from my full-time role at Upstart. It was sad for me to go,
 but I tend to be someone who looks forward and not backward — so I’ve been
 enjoying all the questions about what I’m going to do next. And the honest

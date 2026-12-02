@@ -17,18 +17,15 @@ Recently I’ve been trying the [Bullet Journal](https://bulletjournal.com)
 method for managing my tasks and notes. For those who are not as familiar,
 Bullet Journaling is a system of using aa paper notebook to track notes and
 actions on a daily basis. There is an [official
-book](https://www.amazon.com/Bullet-Journal-Method-Present-
-Design/dp/0525533338) you can read that details the system — but most people
+book](https://www.amazon.com/Bullet-Journal-Method-Present-Design/dp/0525533338) you can read that details the system — but most people
 find a way to make it their own
 
 After 3 months, I’m really enjoying the process — and still iterating on the
 best approach for me. I’ve really combined my use of the [Getting Things
 Done](https://gettingthingsdone.com/) task methodology with the Bullet Journal
 and I find it quite effective. I’ve been using a [Leuchtturm1917 B5 size
-dotted notebook](https://www.amazon.com/Leuchtturm-Soft-Notebook-Dots-
-Emerald/dp/B01N3CJHYZ) (I like the larger paper size) and even occasionally a
-fountain pen ( [Lamy Safari](https://www.amazon.com/Lamy-Safari-Fountain-Pen-
-Charcoal/dp/B0002T401Y)).
+dotted notebook](https://www.amazon.com/Leuchtturm-Soft-Notebook-Dots-Emerald/dp/B01N3CJHYZ) (I like the larger paper size) and even occasionally a
+fountain pen ( [Lamy Safari](https://www.amazon.com/Lamy-Safari-Fountain-Pen-Charcoal/dp/B0002T401Y)).
 
 So, why am I liking using an old school paper and pen approach to managing my
 tasks? There are a few reasons:

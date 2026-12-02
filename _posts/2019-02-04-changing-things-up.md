@@ -13,8 +13,7 @@ again and move back to the simpler setup. Here’s what my desk looks like now
 to the room).
 
 <!--more-->
-images-1.medium.com/max/800/0*8J3hwMITGClSjTfq)![](https://cdn-
-images-1.medium.com/max/800/0*tBjkaT5ENXEwzA2N)
+images-1.medium.com/max/800/0*8J3hwMITGClSjTfq)![](https://cdn-images-1.medium.com/max/800/0*tBjkaT5ENXEwzA2N)
 
 Each time I change my desk set up I tend to think of it as a way to improve me
 my productivity. When I’m bringing the monitor back out I usually feel like a

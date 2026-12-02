@@ -5,8 +5,7 @@ date: 2019-07-25
 ---
 
 I recently finished [Range — Why Generalists Triumph in a Specialized
-World](https://www.amazon.com/Range-Generalists-Triumph-Specialized-
-World/dp/0735214484). It was a fascinating exploration of whether or not deep
+World](https://www.amazon.com/Range-Generalists-Triumph-Specialized-World/dp/0735214484). It was a fascinating exploration of whether or not deep
 and early specialization is a key driver of ultimate success. As is fairly
 evident in the article, the author concludes that in fact having a broader set
 of interests to explore early in life, early in a career, and over time can
@@ -41,8 +40,7 @@ once I know the proper question, I could solve the problem in less than- five
 
 I was also reminded of this value when I ran across this article in the
 Atlantic this morning: [At Work, Expertise is Falling out of
-Favor](https://www.theatlantic.com/magazine/archive/2019/07/future-of-work-
-expertise-navy/590647/). It re-enforces my belief that there is a tremendous
+Favor](https://www.theatlantic.com/magazine/archive/2019/07/future-of-work-expertise-navy/590647/). It re-enforces my belief that there is a tremendous
 benefit to having a solid foundational understanding of a lot of different
 areas and that much value is created at the intersection of different diverse
 areas. That is not to say that deep expertise is not also valuable, simply

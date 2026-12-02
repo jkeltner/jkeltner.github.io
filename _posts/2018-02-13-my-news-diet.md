@@ -11,8 +11,7 @@ options — and to waste an incredible amount of time sifting through them all
 with little value to show for it.
 
 <!--more-->
-In January, [I gave up Twitter for the month](https://medium.com/@jkeltner/no-
-twitter-january-c2357c9ffff1) and found it amazingly relaxing — with little
+In January, [I gave up Twitter for the month](https://medium.com/@jkeltner/no-twitter-january-c2357c9ffff1) and found it amazingly relaxing — with little
 lost in terms of information. For the time being, I’ve decided to continue to
 avoid Twitter with the occasional exception to post an interesting article or
 thought. I’m getting emails for interactions and DMs, but I’m really avoiding

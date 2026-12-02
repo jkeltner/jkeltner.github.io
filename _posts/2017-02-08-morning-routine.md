@@ -27,19 +27,15 @@ from bed to the treadmill — but give me break, it’s 5am! I usually do 15–3
 minutes of either a good paced run or intervals. Getting the blood pumping
 early in the morning always raises my energy level. I usually listen to a
 podcast while I’m running. (My favorites: [Ezra Klein
-Show](https://itunes.apple.com/us/podcast/the-ezra-klein-
-show/id1081584611?mt=2), [Recode
-Decode](https://itunes.apple.com/us/podcast/recode-decode-hosted-by-
-kara/id1011668648?mt=2),
+Show](https://itunes.apple.com/us/podcast/the-ezra-klein-show/id1081584611?mt=2), [Recode
+Decode](https://itunes.apple.com/us/podcast/recode-decode-hosted-by-kara/id1011668648?mt=2),
 [Exponent](https://itunes.apple.com/us/podcast/exponent/id826420969?mt=2))
 
 **5.35 Mindfulness.** Right after I get off the treadmill I start a 10 minute
 mindfulness exercise. I find it helpful to calm my mind (it tends to race and
-wander). Currently I’m using [Calm](https://itunes.apple.com/us/app/calm-
-meditation-to-relax-focus/id571800810?mt=8) and often use the Body Scan or I
+wander). Currently I’m using [Calm](https://itunes.apple.com/us/app/calm-meditation-to-relax-focus/id571800810?mt=8) and often use the Body Scan or I
 do a 10 minute timed meditation. I’ve also tried
-[Headspace](https://itunes.apple.com/us/app/headspace-guided-
-meditation/id493145008?mt=8), but just like the narration in Calm better.
+[Headspace](https://itunes.apple.com/us/app/headspace-guided-meditation/id493145008?mt=8), but just like the narration in Calm better.
 
 **5.45 5 Minute Journal.** I’ve played on and off with journaling, but hadn’t
 found something I could stick with until I found [5 Minute
@@ -69,8 +65,7 @@ just personally productive.
 **6.15 Coffee and News** If I manage to get everything done and my family
 still isn’t awake yet, I will relax with coffee and read the news ([NY Times
 Daily Briefing](http://www.nytimes.com/newsletters/morning-briefing),
-[Economist Espresso](https://itunes.apple.com/us/app/economist-espresso-brief-
-morning/id896628003?mt=8)). If not, it’s time to play with the kids and make
+[Economist Espresso](https://itunes.apple.com/us/app/economist-espresso-brief-morning/id896628003?mt=8)). If not, it’s time to play with the kids and make
 breakfast — news is optional.
 
 So, that’s a little glimpse into the first hour of my day. Many days I won’t

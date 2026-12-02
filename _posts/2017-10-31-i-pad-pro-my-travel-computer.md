@@ -53,8 +53,7 @@ have a digital laser pointer and the ability to directly write or draw on
 slides — so I can respond to questions directly in the presentation very
 easily. Try doing that on your laptop!
 
-images-1.medium.com/max/600/1*yIyZVarW76JosmwyNHrkxQ@2x.png)![](https://cdn-
-images-1.medium.com/max/600/1*zWtbu14y00qoE9sqjhgJHQ@2x.png)
+![](https://cdn-images-1.medium.com/max/600/1*yIyZVarW76JosmwyNHrkxQ@2x.png)![](https://cdn-images-1.medium.com/max/600/1*zWtbu14y00qoE9sqjhgJHQ@2x.png)
 
 I’ll be honest, I started traveling with just my iPad in large part just to
 see if I could. We all know (or at least we hear and we think we must believe)

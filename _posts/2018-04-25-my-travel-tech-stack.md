@@ -5,8 +5,7 @@ date: 2018-04-25
 ---
 
 I’ve heard from a lot of people that they enjoyed my post [iPad Pro: My Travel
-Computer](https://medium.com/@jkeltner/ipad-pro-my-travel-
-computer-d8bfc6979294). I thought it might be useful to break down what my
+Computer](https://medium.com/@jkeltner/ipad-pro-my-travel-computer-d8bfc6979294). I thought it might be useful to break down what my
 travel tech stack looks like. I’ve been using this kit for a while, and it
 works remarkably well for me. I’m a big believer in travel that less is more —
 so this isn’t a huge list; but it works very well for me.

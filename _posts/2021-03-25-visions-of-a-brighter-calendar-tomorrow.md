@@ -15,8 +15,7 @@ simply have too many meetings on their calendar — and not enough time to get
 work done. But in this post, I want to tackle one in particular — what I
 sometimes call “Calendar Tetris”.
 
-images-1.medium.com/max/800/0*4J0Hepk0bmPMJkhC)![](https://cdn-
-images-1.medium.com/max/800/0*CxhCl3L9x75pFOCi)
+images-1.medium.com/max/800/0*4J0Hepk0bmPMJkhC)![](https://cdn-images-1.medium.com/max/800/0*CxhCl3L9x75pFOCi)
 
 This is where you need to schedule a meeting with a group of people and there
 is simply no available time for the meeting. So you begin to look for places

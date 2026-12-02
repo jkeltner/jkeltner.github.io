@@ -18,8 +18,7 @@ kids wake up and start occupying my time.
 
 However, I’ve found a nice compromise that has worked well for me — the 7
 minute workout. Popularized by [this New York Time
-article](https://well.blogs.nytimes.com/2013/05/09/the-scientific-7-minute-
-workout/) several years ago, it’s a series of exercises intended to maximize
+article](https://well.blogs.nytimes.com/2013/05/09/the-scientific-7-minute-workout/) several years ago, it’s a series of exercises intended to maximize
 the fitness impact of just 7 minutes. Generally, it’s a series of simple
 exercises that require no equipment other than a chair. You complete :30 of
 each exercise, and then rest for :10. 7 minutes later, you’re done!
@@ -31,8 +30,7 @@ might be in and doesn’t require finding equipment of bringing extra clothes or
 shoes.
 
 Recently, I’ve started to use the [J&J Official 7 Minute
-Workout](https://itunes.apple.com/us/app/j-j-official-7-minute-
-workout/id784797900?mt=8) app. It has a variety of workouts that can be a nice
+Workout](https://itunes.apple.com/us/app/j-j-official-7-minute-workout/id784797900?mt=8) app. It has a variety of workouts that can be a nice
 change of pace. if you’re looking for quick, simple, and effective workout
 routine, give it a try!
 

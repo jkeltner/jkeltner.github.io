@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # Publishes future-dated posts once their time arrives.
 #
-# GitHub Pages builds only on push, and Jekyll hides posts dated in the future
-# (future: false). So a post committed ahead of time stays hidden until some
-# build runs after its date. This script, run every 15 minutes by
+# The site builds on push (.github/workflows/site.yml), and the build leaves out
+# posts dated in the future. So a post committed ahead of time stays hidden until
+# some build runs after its date. This script, run by
 # .github/workflows/publish-scheduled.yml, finds posts whose front-matter date
-# passed within the last WINDOW_HOURS but whose URL isn't live yet, requests a
-# Pages build, and waits for each URL to return 200. It exits non-zero if a
+# passed within the last WINDOW_HOURS but whose URL isn't live yet, starts the
+# site workflow, and waits for each URL to return 200.
+#
+# GitHub runs frequent cron schedules late or skips them (on 2026-12-02 a
+# "*/15" schedule ran about twice a day), so WINDOW_HOURS is wide: whenever a
+# run does happen, it catches up on anything still missing. It exits non-zero if a
 # post doesn't go live, so GitHub emails a workflow failure.
 #
 # Post front matter should carry a full timestamp with offset, e.g.
@@ -21,7 +25,7 @@
 set -euo pipefail
 
 SITE="${SITE:-https://jeffkeltner.com}"
-WINDOW_HOURS="${WINDOW_HOURS:-3}"
+WINDOW_HOURS="${WINDOW_HOURS:-72}"
 WAIT_SECONDS="${WAIT_SECONDS:-900}"
 POSTS_DIR="${POSTS_DIR:-_posts}"
 NOW="${NOW:-$(date -u +%s)}"
@@ -34,7 +38,7 @@ http_status() {
 }
 
 due_urls=()
-for f in "$POSTS_DIR"/*.md "$POSTS_DIR"/*.markdown; do
+for f in "$POSTS_DIR"/*.md "$POSTS_DIR"/*.mdx "$POSTS_DIR"/*.markdown; do
   [ -e "$f" ] || continue
   base=$(basename "$f")
   # Cheap pre-filter on the filename date: only look at posts from the last 3 days.
@@ -44,6 +48,7 @@ for f in "$POSTS_DIR"/*.md "$POSTS_DIR"/*.markdown; do
 
   raw=$(awk 'NR==1 && $0!="---"{exit} NR>1 && $0=="---"{exit} /^date:/{sub(/^date:[ \t]*/,""); gsub(/["'\'']/,""); print; exit}' "$f")
   [ -n "$raw" ] || raw="$fdate"
+  grep -q '^draft: *true' "$f" && continue
   post_ts=$(date -u -d "$raw" +%s 2>/dev/null) || { echo "WARN: can't parse date '$raw' in $base"; continue; }
 
   if (( post_ts > NOW )); then
@@ -69,19 +74,20 @@ if (( ${#due_urls[@]} == 0 )) && [ "${FORCE:-false}" != "true" ]; then
 fi
 
 if [ "${DRY_RUN:-false}" = "true" ]; then
-  echo "DRY_RUN: would request a Pages build for: ${due_urls[*]:-(forced)}"
+  echo "DRY_RUN: would start a site build for: ${due_urls[*]:-(forced)}"
   exit 0
 fi
 
-echo "Requesting a GitHub Pages build..."
+echo "Starting the site build (site.yml)..."
 resp=$(curl -s -w '\n%{http_code}' -X POST \
   -H "Authorization: Bearer $GITHUB_TOKEN" \
   -H "Accept: application/vnd.github+json" \
-  "${GITHUB_API_URL:-https://api.github.com}/repos/$GITHUB_REPOSITORY/pages/builds")
+  -d '{"ref":"main"}' \
+  "${GITHUB_API_URL:-https://api.github.com}/repos/$GITHUB_REPOSITORY/actions/workflows/site.yml/dispatches")
 code=$(tail -n1 <<<"$resp")
-echo "Pages build request: HTTP $code $(head -n -1 <<<"$resp" | tr -d '\n')"
+echo "Site build request: HTTP $code $(head -n -1 <<<"$resp" | tr -d '\n')"
 if [[ "$code" != 2* ]]; then
-  echo "::error::Pages build request failed (HTTP $code)."
+  echo "::error::Site build request failed (HTTP $code)."
   exit 1
 fi
 

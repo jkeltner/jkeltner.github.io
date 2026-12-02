@@ -6,11 +6,9 @@ date: 2014-03-20
 
 I’ve been meaning to start writing more again. I was recently inspired by my
 friend Glenn Wilson’s 30-day challenge to [write a blog post every
-day](http://glennwilsonblog.blogspot.com/2014/03/a-few-lessons-learned-about-
-writing-for.html). Then I read Brad Feld’s post yesterday [-Why I Recommend
+day](http://glennwilsonblog.blogspot.com/2014/03/a-few-lessons-learned-about-writing-for.html). Then I read Brad Feld’s post yesterday [-Why I Recommend
 Writing For At Least An Hour A
-Day-](http://www.feld.com/wp/archives/2014/03/recommend-writing-least-hour-
-day.html) -—- and it reminded me how much I get out of the process of writing
+Day-](http://www.feld.com/wp/archives/2014/03/recommend-writing-least-hour-day.html) -—- and it reminded me how much I get out of the process of writing
 things down. But the real inspiration for the post this morning comes from the
 NJ Auto Dealers — because their collective response the ongoing Tesla fight in
 NJ really pissed me off.
@@ -25,8 +23,7 @@ directly to customers. In New Jersey, they had been granted two licenses to
 operate their own stores. However, as of April 1st those licenses will not be
 renewed, and people in New Jersey will have to leave the state to buy a Tesla.
 
-Elon Musk [penned a great letter](http://www.teslamotors.com/blog/people-new-
-jersey) explaining his point of view (he is brilliant at handling these
+Elon Musk [penned a great letter](http://www.teslamotors.com/blog/people-new-jersey) explaining his point of view (he is brilliant at handling these
 situations). He admits that at one point in time there was a need for such
 laws to protect consumers from large automobile dealers, but he argues
 persuasively that such laws are no longer required. It shouldn’t be a shock

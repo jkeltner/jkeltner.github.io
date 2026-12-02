@@ -131,8 +131,7 @@ what evidence you should be using.
 
 I find the best way to approach this part of the process is with sticky notes.
 I highly recommend avoiding laptops at this phase — I simply find that analog
-tools [help me be more creative](https://medium.com/@jkeltner/divergent-vs-
-convergent-459dd854f83c#.qlmyuuy7s). Take every relevant story, statistic,
+tools [help me be more creative](https://medium.com/@jkeltner/divergent-vs-convergent-459dd854f83c#.qlmyuuy7s). Take every relevant story, statistic,
 graphic, etc and put it onto its own sticky note. Take a good 30 minutes to
 just think about different stories and pieces of information you could use.
 After 5 minutes it will feel like you’ve thought of it all and you should move

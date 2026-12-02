@@ -1,0 +1,93 @@
+---
+import "../styles/global.css";
+import { SITE } from "../data/site";
+import Subscribe from "../components/Subscribe.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  article?: { published: Date };
+  nav?: "writing" | "podcasts" | "about" | "search";
+}
+const { title, description = SITE.description, image = SITE.headshot, article, nav } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.title}` : SITE.title;
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const imageUrl = new URL(image, SITE.url).href;
+const jsonLd = article
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      headline: title,
+      description,
+      datePublished: article.published.toISOString(),
+      author: { "@type": "Person", name: SITE.title, url: SITE.url },
+      mainEntityOfPage: canonical,
+      image: imageUrl,
+    }
+  : { "@context": "https://schema.org", "@type": "Person", name: SITE.title, url: SITE.url, sameAs: SITE.social.map((s) => s.url) };
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:title" content={title ?? SITE.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:type" content={article ? "article" : "website"} />
+    {article && <meta property="article:published_time" content={article.published.toISOString()} />}
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:site" content="@jkeltner" />
+    <link rel="alternate" type="application/atom+xml" title={SITE.title} href="/feed.xml" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {import.meta.env.PROD && SITE.analytics && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${SITE.analytics}`}></script>
+        <script is:inline define:vars={{ id: SITE.analytics }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          gtag("js", new Date());
+          gtag("config", id);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="wordmark" href="/">{SITE.title}</a>
+        <nav class="site-nav" aria-label="Main">
+          <a href="/archive/" aria-current={nav === "writing" ? "page" : undefined}>Writing</a>
+          <a href="/#podcasts" aria-current={nav === "podcasts" ? "page" : undefined}>Podcasts</a>
+          <a href="/about/" aria-current={nav === "about" ? "page" : undefined}>About</a>
+          <a href="/search/" aria-current={nav === "search" ? "page" : undefined}>Search</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer" id="subscribe">
+      <div class="wrap">
+        <div>
+          <Subscribe id="footer-email" />
+          <p style="margin-top: 1rem">New essays go out by email about every other week. No other mail.</p>
+        </div>
+        <ul class="footer-links">
+          {SITE.social.map((s) => <li><a href={s.url}>{s.name}</a></li>)}
+          <li><a href="/feed.xml">RSS feed</a></li>
+          <li style="color: var(--slate)">&copy; {year} {SITE.title}</li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

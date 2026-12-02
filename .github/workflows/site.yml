@@ -1,0 +1,50 @@
+# Build jeffkeltner.com with Astro and deploy it to GitHub Pages.
+# Requires Settings → Pages → Source: "GitHub Actions" (set at cutover).
+#
+# Runs on every push to main, on demand (Actions → Site → Run workflow, or
+# `gh workflow run site.yml`), from script/publish-due-posts when a scheduled
+# post comes due, and on a schedule so new podcast episodes reach the homepage.
+name: Site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "17 13 * * *" # daily, 6:17 am PDT / 5:17 am PST
+    - cron: "47 13 * * 1" # Mondays, after What the AI?! publishes (13:00 UTC)
+    - cron: "17 14 * * 2" # Tuesdays, after Backbone's 6:00 am PT release
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

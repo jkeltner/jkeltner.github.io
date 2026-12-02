@@ -1,0 +1,39 @@
+---
+title: "Chart demo (draft, never published)"
+date: 2026-12-02 09:00:00 -0800
+draft: true
+---
+import Chart from "../src/components/Chart.astro";
+
+This is a draft that exists only to show what a data-driven essay looks like on the new site. It's marked `draft: true`, so it renders in local preview and never on the live site or in the feed.
+
+{/* more */}
+
+Charts sit inside the essay like any paragraph, and break out a little wider than the text column so the data has room. They're drawn at build time, so readers download no charting library, and each one carries its numbers in a table underneath.
+
+<Chart
+  type="bar"
+  title="Essays per year on this blog"
+  subtitle="Counted from the posts in this repo. 2022 had none."
+  source="jeffkeltner.com archive, December 2026"
+  highlight="2018"
+  data={[
+    { x: "2013", y: 4 }, { x: "2014", y: 2 }, { x: "2015", y: 3 }, { x: "2016", y: 5 },
+    { x: "2017", y: 7 }, { x: "2018", y: 30 }, { x: "2019", y: 18 }, { x: "2020", y: 12 },
+    { x: "2021", y: 5 }, { x: "2022", y: 0 }, { x: "2023", y: 3 }, { x: "2024", y: 2 },
+    { x: "2025", y: 6 }, { x: "2026", y: 14 },
+  ]}
+/>
+
+Hover or tab through the bars to see each value. The same component draws line charts with `type="line"`, and anything more ambitious (a scrubbable timeline, a map, a small simulation) can be its own component, used only in the essay that needs it.
+
+<Chart
+  type="line"
+  title="Same data as a line"
+  data={[
+    { x: "2013", y: 4 }, { x: "2014", y: 2 }, { x: "2015", y: 3 }, { x: "2016", y: 5 },
+    { x: "2017", y: 7 }, { x: "2018", y: 30 }, { x: "2019", y: 18 }, { x: "2020", y: 12 },
+    { x: "2021", y: 5 }, { x: "2022", y: 0 }, { x: "2023", y: 3 }, { x: "2024", y: 2 },
+    { x: "2025", y: 6 }, { x: "2026", y: 14 },
+  ]}
+/>

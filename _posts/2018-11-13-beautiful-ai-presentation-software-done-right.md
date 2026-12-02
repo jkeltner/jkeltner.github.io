@@ -12,8 +12,7 @@ much smarter than I am, so this didn’t surprise me). It is a wonderfully
 designed piece of software.
 
 <!--more-->
-images-1.medium.com/max/800/0*vTS0fQOb1N1VL-hM)![](https://cdn-
-images-1.medium.com/max/800/0*ulioTUbVUGUNlH5A)
+images-1.medium.com/max/800/0*vTS0fQOb1N1VL-hM)![](https://cdn-images-1.medium.com/max/800/0*ulioTUbVUGUNlH5A)
 
 Instead of treating each slide like a canvas and allowing you to build any
 sort of graphic you want, it presents you with a variety of pre-designed slide
