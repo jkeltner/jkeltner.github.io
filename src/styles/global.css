@@ -3,13 +3,35 @@
 @import "@fontsource-variable/newsreader/opsz-italic.css";
 
 :root {
-  --paper: #f3f5f7;
+  /* Jeff Personal Design System, palette cardinal_teal_2 */
+  --navy: #044389;
+  --navy-90: #062f5f;
+  --navy-30: #82a7cf;
+  --navy-10: #e1eaf5;
+  --azure: #0496ff;
+  --azure-90: #0379cc;
+  --marigold: #f6ae2d;
+  --marigold-10: #fef4dd;
+  --teal: #00807b;
+  --teal-10: #e0f0ef;
+  --cardinal: #c5283d;
+  --cardinal-10: #f7e0e3;
+
+  --paper: #f4f6f9;
   --surface: #ffffff;
-  --ink: #13203a;
-  --slate: #5a6477;
-  --rule: #d6dce4;
-  --ultra: #2e44e0;
-  --ultra-deep: #2134b8;
+  --ink: #0f1620;
+  --slate: #4a5664;
+  --rule: #d8dde3;
+
+  /* Roles. Links use azure-90: plain azure is too light for text on paper. */
+  --brand: var(--navy);
+  --link: var(--azure-90);
+  --link-hover: var(--navy);
+
+  --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur: 180ms;
+  --dur-slow: 280ms;
 
   --sans: "Archivo Variable", system-ui, sans-serif;
   --serif: "Newsreader Variable", Georgia, serif;
@@ -63,16 +85,19 @@ img {
 }
 
 a {
-  color: var(--ultra);
+  color: var(--link);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: color var(--dur-fast) var(--ease), text-decoration-color var(--dur-fast) var(--ease);
 }
 a:hover {
-  color: var(--ultra-deep);
+  color: var(--link-hover);
+  text-decoration-color: var(--marigold);
   text-decoration-thickness: 2px;
 }
 :focus-visible {
-  outline: 3px solid var(--ultra);
+  outline: 3px solid var(--azure);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -125,7 +150,7 @@ a:hover {
 }
 .site-nav a:hover,
 .site-nav a[aria-current="page"] {
-  border-bottom-color: var(--ultra);
+  border-bottom-color: var(--marigold);
   color: var(--ink);
 }
 
@@ -173,7 +198,7 @@ a:hover {
   font-size: var(--s-16);
   padding: 0.65rem 0.8rem;
   border: 1px solid var(--rule);
-  border-radius: 6px;
+  border-radius: 4px;
   background: var(--surface);
   color: var(--ink);
 }
@@ -184,16 +209,21 @@ a:hover {
   font-weight: 650;
   padding: 0.65rem 1.1rem;
   border: 0;
-  border-radius: 6px;
-  background: var(--ultra);
+  border-radius: 4px;
+  background: var(--navy);
   color: #fff;
   cursor: pointer;
   text-decoration: none;
+  transition: background-color var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
 }
 .subscribe button:hover,
 .button:hover {
-  background: var(--ultra-deep);
+  background: var(--navy-90);
   color: #fff;
+}
+.subscribe button:active,
+.button:active {
+  opacity: 0.85;
 }
 
 /* ---------- footer ---------- */
@@ -274,9 +304,10 @@ a:hover {
 }
 .prose blockquote {
   margin-left: 0;
-  padding-left: 1.1em;
-  border-left: 3px solid var(--ultra);
-  color: #34405a;
+  padding: 0.8em 1.1em;
+  border-left: 3px solid var(--cardinal);
+  background: var(--marigold-10);
+  color: #2a3340;
   font-style: italic;
 }
 .prose img {
@@ -292,7 +323,7 @@ a:hover {
 }
 .prose pre {
   font-size: var(--s-16);
-  background: var(--ink);
+  background: var(--navy-90);
   color: #e7ebf3;
   padding: 1rem 1.2rem;
   border-radius: 6px;
@@ -329,4 +360,44 @@ a:hover {
   position: relative;
   left: 50%;
   transform: translateX(-50%);
+}
+
+/* ---------- section headings: a short marigold rule draws in on arrival ---------- */
+
+.section-head h2 {
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+.section-head h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 2.5rem;
+  height: 4px;
+  background: var(--marigold);
+  transform-origin: left;
+  transition: transform 600ms var(--ease) 120ms;
+}
+.js .reveal:not(.is-in) h2::after {
+  transform: scaleX(0);
+}
+
+/* ---------- scroll reveal: a short fade and rise, once ---------- */
+
+.js .reveal {
+  transition: opacity 500ms var(--ease), transform 500ms var(--ease);
+}
+.js .reveal:not(.is-in) {
+  opacity: 0;
+  transform: translateY(14px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .reveal:not(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+  .js .reveal:not(.is-in) h2::after {
+    transform: none;
+  }
 }

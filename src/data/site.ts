@@ -10,6 +10,9 @@ export const SITE = {
   analytics: "G-7T0Y1QS1F5",
   buttondown: "jkeltner",
   headshot: "/assets/images/headshot.jpg",
+  /** The homepage's full-bleed photo. Swap in a photo at the mic here. */
+  heroPhoto: "/assets/images/headshot.jpg",
+  heroPhotoAlt: "Jeff Keltner",
   social: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/jeffkeltner" },
     { name: "X", url: "https://x.com/jkeltner" },
@@ -25,6 +28,8 @@ export type Show = {
   blurb: string;
   site: string;
   feed: string;
+  /** Color that codes this show in lists (from the design system). */
+  accent: string;
   /** Panel colors, taken from the show's artwork. */
   bg: string;
   fg: string;
@@ -42,6 +47,7 @@ export const SHOWS: Show[] = [
       "The week's AI news and what it means for business and finance, for executives and leaders.",
     site: "https://www.whattheai.fm",
     feed: "https://www.spreaker.com/show/6390718/episodes/feed",
+    accent: "var(--marigold)",
     bg: "#1B5FD9",
     fg: "#FFFFFF",
     muted: "#C9DAFB",
@@ -60,6 +66,7 @@ export const SHOWS: Show[] = [
       "Most tech stories skip from invention to winner. Backbone tells the messy middle: who resisted and why, what had to be built first, and what changed once the technology disappeared into the background.",
     site: "https://backbone.fm",
     feed: "https://feeds.transistor.fm/backbone",
+    accent: "var(--teal)",
     bg: "#0F1A2E",
     fg: "#EFE8D8",
     muted: "#A9B2C3",

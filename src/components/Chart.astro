@@ -32,7 +32,7 @@ const line = data.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(d.y).toF
 const labelEvery = Math.ceil(data.length / 14);
 const id = `chart-${Math.abs([...title].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7))}`;
 ---
-<figure class:list={["chart", { wide }]} aria-labelledby={`${id}-t`}>
+<figure class:list={["chart", "reveal-chart", { wide }]} aria-labelledby={`${id}-t`}>
   <figcaption>
     <span class="chart-title" id={`${id}-t`}>{title}</span>
     {subtitle && <span class="chart-sub">{subtitle}</span>}
@@ -45,9 +45,9 @@ const id = `chart-${Math.abs([...title].reduce((h, c) => (h * 31 + c.charCodeAt(
       </g>
     ))}
     {yLabel && <text x={m.l} y={m.t - 4} class="tick" text-anchor="start">{yLabel}</text>}
-    {type === "line" && <path d={line} class="line" />}
+    {type === "line" && <path d={line} class="line" pathLength="1" />}
     {data.map((d, i) => (
-      <g class:list={["pt", { hi: highlight != null && String(d.x) === String(highlight) }]} tabindex="0">
+      <g class:list={["pt", { hi: highlight != null && String(d.x) === String(highlight) }]} style={`--i:${i}`} tabindex="0">
         {type === "bar"
           ? <rect x={x(i) - barW / 2} y={y(d.y)} width={barW} height={Math.max(0, y(0) - y(d.y))} rx="2" />
           : <circle cx={x(i)} cy={y(d.y)} r="4.5" />}
@@ -103,13 +103,21 @@ const id = `chart-${Math.abs([...title].reduce((h, c) => (h * 31 + c.charCodeAt(
   .grid { stroke: var(--rule); stroke-width: 1; }
   .base { stroke: var(--ink); stroke-width: 1.5; }
   .tick { font-size: 13px; fill: var(--slate); font-variant-numeric: tabular-nums; }
-  .pt rect:not(.hit), .pt circle { fill: #9aa6f2; transition: fill 120ms; }
-  .pt.hi rect:not(.hit), .pt.hi circle { fill: var(--ultra); }
-  .line { fill: none; stroke: var(--ultra); stroke-width: 2.5; }
+  .pt rect:not(.hit), .pt circle { fill: var(--navy-30); transition: fill var(--dur-fast) var(--ease); }
+  .pt.hi rect:not(.hit), .pt.hi circle { fill: var(--navy); }
+  .line { fill: none; stroke: var(--navy); stroke-width: 2.5; }
   .hit { fill: transparent; }
+  .pt rect:not(.hit) { transform-box: fill-box; transform-origin: bottom; transition: transform 700ms var(--ease) calc(var(--i, 0) * 35ms), fill var(--dur-fast) var(--ease); }
+  .line { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1100ms var(--ease); }
+  :global(.js) .reveal-chart:not(.is-in) .pt rect:not(.hit) { transform: scaleY(0); }
+  :global(.js) .reveal-chart:not(.is-in) .line { stroke-dashoffset: 1; }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .reveal-chart:not(.is-in) .pt rect:not(.hit) { transform: none; }
+    :global(.js) .reveal-chart:not(.is-in) .line { stroke-dashoffset: 0; }
+  }
   .val { font-size: 13px; font-weight: 650; fill: var(--ink); opacity: 0; transition: opacity 120ms; }
   .pt.hi .val { opacity: 1; }
-  .pt:hover rect:not(.hit), .pt:focus rect:not(.hit), .pt:hover circle, .pt:focus circle { fill: var(--ultra-deep); }
+  .pt:hover rect:not(.hit), .pt:focus rect:not(.hit), .pt:hover circle, .pt:focus circle { fill: var(--marigold); }
   .pt:hover .val, .pt:focus .val { opacity: 1; }
   .pt:focus { outline: none; }
   .pt:focus-visible rect:not(.hit) { stroke: var(--ink); stroke-width: 2; }
