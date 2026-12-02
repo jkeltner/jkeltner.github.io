@@ -66,7 +66,7 @@ export const SHOWS: Show[] = [
       "Most tech stories skip from invention to winner. Backbone tells the messy middle: who resisted and why, what had to be built first, and what changed once the technology disappeared into the background.",
     site: "https://backbone.fm",
     feed: "https://feeds.transistor.fm/backbone",
-    accent: "var(--teal)",
+    accent: "var(--azure)",
     bg: "#0F1A2E",
     fg: "#EFE8D8",
     muted: "#A9B2C3",

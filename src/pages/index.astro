@@ -10,11 +10,11 @@ const shows = await getShows();
 const [featured, ...recent] = posts;
 
 // "Lately": the newest few things across essays and both shows, newest first,
-// color-coded by kind (design-system accents: cardinal, marigold, teal).
+// color-coded by kind (design-system accents: essays teal, What the AI?! marigold, Backbone azure).
 type Row = { date: Date; kind: string; color: string; title: string; url: string };
 const lately: Row[] = [
   ...posts.slice(0, 3).map((p) => ({
-    date: p.data.date, kind: "Essay", color: "var(--cardinal)", title: p.data.title, url: pathOf(p),
+    date: p.data.date, kind: "Essay", color: "var(--teal)", title: p.data.title, url: pathOf(p),
   })),
   ...shows.flatMap((s) =>
     s.episodes.slice(0, 2).map((e) => ({ date: e.date, kind: s.name, color: s.accent, title: e.title, url: e.url })),
@@ -91,7 +91,7 @@ const short = (d: Date) => fmtDate(d, { month: "short", day: "numeric" });
     </div>
   </section>
 
-  <section class="section wrap reveal" id="writing" aria-labelledby="writing-title">
+  <section class="section wrap reveal" id="writing" style="--head-accent: var(--teal)" aria-labelledby="writing-title">
     <div class="section-head">
       <h2 id="writing-title">Writing</h2>
       <a href="/archive/">All {posts.length} essays</a>
@@ -124,9 +124,9 @@ const short = (d: Date) => fmtDate(d, { month: "short", day: "numeric" });
   /* ---------- hero: name and intro left, photo bleeding off the right edge ---------- */
   .hero {
     display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     align-items: stretch;
-    min-height: min(80vh, 760px);
+    min-height: min(66vh, 620px);
   }
   .hero-text {
     /* Align with .wrap's left edge on wide screens. */
@@ -445,7 +445,7 @@ const short = (d: Date) => fmtDate(d, { month: "short", day: "numeric" });
   }
   .recent li:hover {
     padding-left: 0.75rem;
-    box-shadow: inset 4px 0 0 var(--cardinal);
+    box-shadow: inset 4px 0 0 var(--teal);
   }
   .recent a:hover {
     color: var(--ink);
