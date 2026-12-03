@@ -11,8 +11,11 @@ export const SITE = {
   buttondown: "jkeltner",
   headshot: "/assets/images/headshot.jpg",
   /** The homepage's full-bleed photo. Swap in a photo at the mic here. */
-  heroPhoto: "/assets/images/headshot.jpg",
-  heroPhotoAlt: "Jeff Keltner",
+  heroPhoto: "/assets/images/hero-stage.jpg",
+  heroPhotoAlt: "Jeff Keltner speaking on stage",
+  heroPhotoSize: [2400, 1603],
+  // Where the subject sits in the frame; keeps him in view as the crop changes.
+  heroPhotoFocus: "68% 35%",
   social: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/jeffkeltner" },
     { name: "X", url: "https://x.com/jkeltner" },
