@@ -1,0 +1,76 @@
+#!/bin/bash
+# Starts the "Publish scheduled posts" workflow on GitHub.
+#
+# A launchd agent on the Mac mini runs this every 15 minutes (install it with
+# script/launchd/install). It is the main trigger for scheduled posts, because
+# GitHub runs the workflow's own cron late or skips it. The publishing logic
+# stays in .github/workflows/publish-scheduled.yml and script/publish-due-posts:
+# this script only asks GitHub to run that workflow, which does nothing when no
+# post is due.
+#
+# Each attempt adds one line to $LOG, OK or FAIL. A FAIL line carries gh's own
+# message (gh missing or not logged in, no network, a GitHub error, a timeout),
+# and the script exits non-zero.
+#
+# Env: REPO        GitHub repo (default jkeltner/jkeltner.github.io)
+#      LOG         log file (default ~/Library/Logs/jeffkeltner-site/publish-trigger.log)
+#      DRY_RUN=true  run the workflow in dry-run mode: it reports what's due, changes nothing
+#      GH_TIMEOUT  seconds to wait for gh before giving up (default 60)
+
+set -uo pipefail
+
+REPO="${REPO:-jkeltner/jkeltner.github.io}"
+WORKFLOW=publish-scheduled.yml
+LOG="${LOG:-$HOME/Library/Logs/jeffkeltner-site/publish-trigger.log}"
+GH_TIMEOUT="${GH_TIMEOUT:-60}"
+KEEP_LINES=5000   # about seven weeks at 96 runs a day
+
+export GH_PROMPT_DISABLED=1 GH_NO_UPDATE_NOTIFIER=1 NO_COLOR=1
+
+mkdir -p "$(dirname "$LOG")"
+if [ -f "$LOG" ] && [ "$(wc -l <"$LOG")" -gt $((KEEP_LINES + 500)) ]; then
+  tail -n "$KEEP_LINES" "$LOG" >"$LOG.tmp" && mv "$LOG.tmp" "$LOG"
+fi
+
+log() {
+  local line
+  line="$(date '+%Y-%m-%d %H:%M:%S %z') $*"
+  echo "$line" >>"$LOG"
+  [ -t 1 ] && echo "$line"
+  return 0
+}
+
+if ! command -v gh >/dev/null 2>&1; then
+  log "FAIL gh not found on PATH ($PATH)"
+  exit 127
+fi
+
+args=(workflow run "$WORKFLOW" --repo "$REPO" --ref main)
+mode=""
+if [ "${DRY_RUN:-false}" = "true" ]; then
+  args+=(-f dry_run=true)
+  mode="(dry run) "
+fi
+
+# gh has no overall timeout. A hung call would block every later run, because
+# launchd won't start the job again while it is still running.
+out=$(mktemp -t trigger-publish)
+gh "${args[@]}" >"$out" 2>&1 &
+gh_pid=$!
+( sleep "$GH_TIMEOUT" && kill "$gh_pid" 2>/dev/null ) &
+watchdog=$!
+wait "$gh_pid"
+status=$?
+kill "$watchdog" 2>/dev/null
+wait "$watchdog" 2>/dev/null
+
+msg=$(tr '\n' ' ' <"$out" | sed -e 's/  */ /g' -e 's/ $//')
+rm -f "$out"
+
+if [ "$status" -eq 0 ]; then
+  log "OK ${mode}started $WORKFLOW on $REPO${msg:+: $msg}"
+  exit 0
+fi
+[ "$status" -eq 143 ] && msg="gh timed out after ${GH_TIMEOUT}s${msg:+; $msg}"
+log "FAIL ${mode}exit $status: ${msg:-no output from gh}"
+exit "$status"

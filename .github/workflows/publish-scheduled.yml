@@ -2,9 +2,13 @@ name: Publish scheduled posts
 
 # Posts committed with a future date stay hidden until a site build runs after
 # that date. This checks for posts that came due and aren't live, starts the
-# site workflow, then verifies the post URL is live. GitHub runs this schedule
-# late or skips it under load; the script's 72-hour window makes late runs safe.
-# A failed run means a scheduled post did NOT go live; GitHub emails the failure.
+# site workflow, then verifies the post URL is live. A failed run means a
+# scheduled post did NOT go live; GitHub emails the failure.
+#
+# Main trigger: a launchd agent on the Mac mini starts this every 15 minutes
+# (script/launchd/). The cron below is the backup for when the mini is down.
+# GitHub runs it late or skips it (about 2-4 runs a day in late 2026); the
+# script's 72-hour window makes late runs safe.
 
 on:
   schedule:

@@ -50,4 +50,21 @@ Push to `main`. `.github/workflows/site.yml` builds and deploys. It also runs da
 
 ### Scheduling a post
 
-Commit the post to `main` with a future `date` (full timestamp and offset). Builds leave it out until its time passes. **Publish scheduled posts** (`.github/workflows/publish-scheduled.yml`) runs `script/publish-due-posts`: when a post's time has passed in the last 72 hours and its URL isn't live, it starts `site.yml` and waits for the URL to return 200. GitHub runs that schedule late or skips it, so a post can go live late; the wide window means it still goes live. Manual run: Actions → Publish scheduled posts → Run workflow (`dry_run` to report, `force` to rebuild now), or `gh workflow run site.yml`.
+Commit the post to `main` with a future `date` (full timestamp and offset). Builds leave it out until its time passes. **Publish scheduled posts** (`.github/workflows/publish-scheduled.yml`) runs `script/publish-due-posts`: when a post's time has passed in the last 72 hours and its URL isn't live, it starts `site.yml` and waits for the URL to return 200. Manual run: Actions → Publish scheduled posts → Run workflow (`dry_run` to report, `force` to rebuild now), or `gh workflow run site.yml`.
+
+What starts that workflow:
+
+- **Main trigger: the Mac mini.** A launchd agent (`com.jkeltner.jeffkeltner-site.publish-trigger`) runs `script/launchd/trigger-publish` at :01, :16, :31 and :46. All it does is `gh workflow run publish-scheduled.yml`; the publishing logic stays in the repo. So a post scheduled for 10:00 is live by about 10:05.
+- **Backup: the workflow's own `*/15` cron.** GitHub runs it late or skips it (2–4 runs a day in late 2026), so without the mini a post can go live hours late. The 72-hour window means it still goes live.
+
+The agent runs the trigger script from this clone at `~/Code/jeffkeltner-site`; if the clone moves, run the installer again.
+
+```bash
+script/launchd/install               # install or update the agent (needs gh, logged in)
+script/launchd/install --uninstall   # remove it
+launchctl kickstart gui/$(id -u)/com.jkeltner.jeffkeltner-site.publish-trigger   # run it now
+DRY_RUN=true script/launchd/trigger-publish   # start the workflow in dry-run mode
+tail ~/Library/Logs/jeffkeltner-site/publish-trigger.log
+```
+
+Every attempt adds an `OK` line (with the run URL) or a `FAIL` line with gh's error (not logged in, no network, timeout) to that log. Nothing alerts on a FAIL. If a post goes live late, check this log first.

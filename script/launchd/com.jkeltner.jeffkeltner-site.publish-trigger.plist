@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  Template. Don't copy this file by hand: script/launchd/install fills in the
+  @...@ placeholders for this machine and loads the result from
+  ~/Library/LaunchAgents.
+
+  Starts the "Publish scheduled posts" workflow on GitHub every 15 minutes, at
+  :01, :16, :31 and :46, so a post scheduled on the hour or quarter hour is due
+  when the workflow checks. See script/launchd/trigger-publish.
+-->
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.jkeltner.jeffkeltner-site.publish-trigger</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>@REPO_DIR@/script/launchd/trigger-publish</string>
+    </array>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <!-- launchd's default PATH doesn't include Homebrew, where gh lives. -->
+        <key>PATH</key>
+        <string>@PATH@</string>
+        <key>LOG</key>
+        <string>@LOG@</string>
+    </dict>
+
+    <key>StartCalendarInterval</key>
+    <array>
+        <dict><key>Minute</key><integer>1</integer></dict>
+        <dict><key>Minute</key><integer>16</integer></dict>
+        <dict><key>Minute</key><integer>31</integer></dict>
+        <dict><key>Minute</key><integer>46</integer></dict>
+    </array>
+
+    <key>RunAtLoad</key>
+    <false/>
+
+    <!-- The script writes its own log lines. These catch anything from before
+         it starts, such as bash failing to open the script. -->
+    <key>StandardOutPath</key>
+    <string>@LOG@</string>
+    <key>StandardErrorPath</key>
+    <string>@LOG@</string>
+</dict>
+</plist>

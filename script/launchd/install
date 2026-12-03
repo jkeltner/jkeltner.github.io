@@ -1,0 +1,52 @@
+#!/bin/bash
+# Installs (or with --uninstall, removes) the launchd agent that starts the
+# "Publish scheduled posts" workflow every 15 minutes from this Mac.
+#
+#   script/launchd/install              write ~/Library/LaunchAgents/<label>.plist and load it
+#   script/launchd/install --uninstall  unload it and delete the plist
+#
+# The agent runs script/launchd/trigger-publish from this clone, so keep the
+# clone where it is (or run this again after moving it). Needs gh, logged in
+# (`gh auth status`). Running it again replaces the agent, which is safe.
+
+set -euo pipefail
+
+LABEL=com.jkeltner.jeffkeltner-site.publish-trigger
+here=$(cd "$(dirname "$0")" && pwd -P)
+repo_dir=$(cd "$here/../.." && pwd -P)
+template="$here/$LABEL.plist"
+dest="$HOME/Library/LaunchAgents/$LABEL.plist"
+log="$HOME/Library/Logs/jeffkeltner-site/publish-trigger.log"
+domain="gui/$(id -u)"
+
+if [ "${1:-}" = "--uninstall" ]; then
+  launchctl bootout "$domain/$LABEL" 2>/dev/null || true
+  rm -f "$dest"
+  echo "Removed $LABEL. The log is still at $log."
+  exit 0
+fi
+
+gh_path=$(command -v gh) || { echo "gh isn't on PATH. Install it (brew install gh) and run gh auth login." >&2; exit 1; }
+gh auth status >/dev/null 2>&1 || echo "WARNING: gh isn't logged in (gh auth status). Every run will log FAIL until it is." >&2
+
+gh_dir=$(dirname "$gh_path")
+path="/usr/bin:/bin:/usr/sbin:/sbin"
+case ":$path:" in *":$gh_dir:"*) ;; *) path="$gh_dir:$path" ;; esac
+
+mkdir -p "$(dirname "$dest")" "$(dirname "$log")"
+sed -e "s|@REPO_DIR@|$repo_dir|g" -e "s|@PATH@|$path|g" -e "s|@LOG@|$log|g" "$template" >"$dest.tmp"
+plutil -lint "$dest.tmp" >/dev/null
+mv "$dest.tmp" "$dest"
+
+launchctl bootout "$domain/$LABEL" 2>/dev/null || true
+launchctl bootstrap "$domain" "$dest"
+
+cat <<EOF
+Loaded $LABEL. It starts publish-scheduled.yml at :01, :16, :31 and :46.
+  plist:    $dest
+  runs:     $repo_dir/script/launchd/trigger-publish
+  log:      $log
+  run now:  launchctl kickstart $domain/$LABEL
+  status:   launchctl print $domain/$LABEL | grep -E 'state|last exit'
+  remove:   $0 --uninstall
+EOF
