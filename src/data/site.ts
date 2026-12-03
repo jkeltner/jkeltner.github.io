@@ -19,7 +19,6 @@ export const SITE = {
   social: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/jeffkeltner" },
     { name: "X", url: "https://x.com/jkeltner" },
-    { name: "GitHub", url: "https://github.com/jkeltner" },
   ],
 };
 
