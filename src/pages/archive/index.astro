@@ -32,11 +32,12 @@ const years = Map.groupBy(posts, (p) => p.data.date.getUTCFullYear());
   }
   h1 {
     margin: 0;
-    font-size: clamp(2.5rem, 7vw, 4.5rem);
-    font-weight: 800;
-    font-stretch: 120%;
-    letter-spacing: -0.03em;
-    line-height: 1;
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    line-height: 0.95;
     color: var(--brand);
   }
   .lede {
@@ -53,8 +54,10 @@ const years = Map.groupBy(posts, (p) => p.data.date.getUTCFullYear());
   h2 {
     margin: 0;
     font-size: var(--s-24);
-    font-weight: 750;
-    font-stretch: 112%;
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: 1.75rem;
+    line-height: 1.1;
     font-variant-numeric: tabular-nums;
   }
   ol {

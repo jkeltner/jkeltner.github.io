@@ -58,11 +58,11 @@ const description = post.data.description ?? teaser(post, 200);
   }
   .post-head h1 {
     margin: 0;
-    font-size: clamp(2.25rem, 5.5vw, 3.75rem);
-    font-weight: 780;
-    font-stretch: 108%;
-    letter-spacing: -0.025em;
-    line-height: 1.02;
+    font-family: var(--display);
+    font-size: clamp(2.5rem, 6vw, 4.25rem);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.04;
     text-wrap: balance;
   }
   .post-meta {
@@ -83,9 +83,10 @@ const description = post.data.description ?? teaser(post, 200);
     margin-top: 3.5rem;
   }
   .more h2 {
+    font-family: var(--display);
+    text-transform: uppercase;
     font-size: var(--s-24);
-    font-weight: 720;
-    font-stretch: 108%;
+    font-weight: 600;
     margin: 0 0 0.75rem;
   }
   .more ul {

@@ -139,11 +139,12 @@ const short = (d: Date) => fmtDate(d, { month: "short", day: "numeric" });
   }
   .name {
     margin: 0;
-    font-size: clamp(3.2rem, min(7.6vw, 12.5vh), 8rem);
-    font-weight: 820;
-    font-stretch: 125%;
-    line-height: 0.86;
-    letter-spacing: -0.035em;
+    font-family: var(--display);
+    text-transform: uppercase;
+    font-size: clamp(4rem, min(10.5vw, 17vh), 10.5rem);
+    font-weight: 700;
+    line-height: 0.92;
+    letter-spacing: -0.01em;
     color: var(--brand);
     animation: settle 900ms cubic-bezier(0.2, 0.7, 0.1, 1) both;
   }
@@ -157,8 +158,8 @@ const short = (d: Date) => fmtDate(d, { month: "short", day: "numeric" });
   }
   @keyframes settle {
     from {
-      font-stretch: 62%;
-      letter-spacing: 0.02em;
+      font-weight: 300;
+      letter-spacing: 0.08em;
       opacity: 0.2;
     }
   }
@@ -317,10 +318,10 @@ const short = (d: Date) => fmtDate(d, { month: "short", day: "numeric" });
   }
   .show h3 {
     margin: 0;
-    font-size: var(--s-36);
-    font-weight: 800;
-    font-stretch: 115%;
-    letter-spacing: -0.02em;
+    font-family: var(--display);
+    font-size: 2.4rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
     line-height: 1;
   }
   .show h3 a {
@@ -390,11 +391,11 @@ const short = (d: Date) => fmtDate(d, { month: "short", day: "numeric" });
   }
   .featured h3 {
     margin: 0.4rem 0 1rem;
-    font-size: clamp(2rem, 4vw, var(--s-48));
-    font-weight: 780;
-    font-stretch: 108%;
-    letter-spacing: -0.02em;
-    line-height: 1.04;
+    font-family: var(--display);
+    font-size: clamp(2.1rem, 4vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.08;
   }
   .featured h3 a {
     color: var(--ink);

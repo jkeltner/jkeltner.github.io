@@ -1,4 +1,8 @@
-@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource-variable/oswald/wght.css";
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/400-italic.css";
+@import "@fontsource/lato/700.css";
+@import "@fontsource/lato/700-italic.css";
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/newsreader/opsz-italic.css";
 
@@ -33,7 +37,12 @@
   --dur: 180ms;
   --dur-slow: 280ms;
 
-  --sans: "Archivo Variable", system-ui, sans-serif;
+  /* Type: Oswald for display (all caps for the name, page titles and section
+     heads; normal case for essay titles), Lato for interface text, Newsreader
+     for essays. Newsreader departs from the design system's Lato on purpose:
+     long reading. */
+  --display: "Oswald Variable", "Arial Narrow", sans-serif;
+  --sans: "Lato", system-ui, sans-serif;
   --serif: "Newsreader Variable", Georgia, serif;
 
   /* Classic scale: 14 16 18 21 24 36 48 60 72 */
@@ -76,7 +85,6 @@ body {
   background: var(--paper);
   color: var(--ink);
   font: 400 var(--s-18) / 1.5 var(--sans);
-  font-stretch: 100%;
 }
 
 img {
@@ -129,10 +137,11 @@ a:hover {
   padding-bottom: 1.25rem;
 }
 .wordmark {
-  font-weight: 750;
-  font-stretch: 118%;
-  font-size: var(--s-18);
-  letter-spacing: -0.01em;
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.01em;
   color: var(--ink);
   text-decoration: none;
 }
@@ -168,10 +177,11 @@ a:hover {
 }
 .section-head h2 {
   margin: 0;
-  font-size: var(--s-36);
-  font-weight: 750;
-  font-stretch: 112%;
-  letter-spacing: -0.015em;
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 0;
   line-height: 1.1;
 }
 .section-head a {
@@ -284,20 +294,19 @@ a:hover {
 .prose h2,
 .prose h3,
 .prose h4 {
-  font-family: var(--sans);
+  font-family: var(--display);
   line-height: 1.2;
   letter-spacing: -0.01em;
   margin-top: 1.9em;
   margin-bottom: -0.3em;
 }
 .prose h2 {
-  font-size: var(--s-24);
-  font-weight: 700;
-  font-stretch: 108%;
+  font-size: 1.75rem;
+  font-weight: 600;
 }
 .prose h3 {
-  font-size: var(--s-21);
-  font-weight: 650;
+  font-size: var(--s-24);
+  font-weight: 500;
 }
 .prose li + li {
   margin-top: 0.35em;

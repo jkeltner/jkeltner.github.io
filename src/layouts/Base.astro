@@ -1,7 +1,5 @@
 ---
 import "../styles/global.css";
-// Type comparison: PUBLIC_THEME=system switches to the design system's Oswald + Lato.
-import "../styles/theme-system.css";
 import { SITE } from "../data/site";
 import Subscribe from "../components/Subscribe.astro";
 
@@ -31,7 +29,7 @@ const jsonLd = article
 const year = new Date().getFullYear();
 ---
 <!doctype html>
-<html lang="en" data-theme={import.meta.env.PUBLIC_THEME || undefined}>
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <script is:inline>document.documentElement.classList.add("js")</script>
