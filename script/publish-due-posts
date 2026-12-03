@@ -41,10 +41,10 @@ due_urls=()
 for f in "$POSTS_DIR"/*.md "$POSTS_DIR"/*.mdx "$POSTS_DIR"/*.markdown; do
   [ -e "$f" ] || continue
   base=$(basename "$f")
-  # Cheap pre-filter on the filename date: only look at posts from the last 3 days.
+  # Cheap pre-filter on the filename date: only look at posts from the last 4 days (covers the 72h window).
   fdate=${base:0:10}
   fdate_ts=$(date -u -d "$fdate" +%s 2>/dev/null) || continue
-  (( fdate_ts >= NOW - 3*86400 && fdate_ts <= NOW + 86400 )) || continue
+  (( fdate_ts >= NOW - 4*86400 && fdate_ts <= NOW + 86400 )) || continue
 
   raw=$(awk 'NR==1 && $0!="---"{exit} NR>1 && $0=="---"{exit} /^date:/{sub(/^date:[ \t]*/,""); gsub(/["'\'']/,""); print; exit}' "$f")
   [ -n "$raw" ] || raw="$fdate"
