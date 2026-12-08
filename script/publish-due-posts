@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Publishes future-dated posts once their time arrives.
+# Publishes future-dated posts once their time arrives, and gets new podcast
+# episodes onto the homepage.
 #
 # The site builds on push (.github/workflows/site.yml), and the build leaves out
 # posts dated in the future. So a post committed ahead of time stays hidden until
@@ -13,12 +14,20 @@
 # run does happen, it catches up on anything still missing. It exits non-zero if a
 # post doesn't go live, so GitHub emails a workflow failure.
 #
+# Episodes: the homepage lists each show's latest episodes, read from the shows'
+# RSS feeds (src/data/site.ts) at build time, so a new episode appears only after
+# a rebuild. This script takes each show's newest episode from the last
+# WINDOW_HOURS (script/latest-episodes.py) and, if the live homepage doesn't link
+# to it yet, starts the same build and waits for the link to appear. A feed that
+# can't be read, or a homepage that doesn't load, only logs a warning.
+#
 # Post front matter should carry a full timestamp with offset, e.g.
 #   date: 2026-10-21 10:00:00 -0700
 # A bare date (2026-10-21) is treated as midnight UTC, the way Jekyll reads it.
 #
 # Env: GITHUB_TOKEN, GITHUB_REPOSITORY (set by Actions)
 #      FORCE=true      request a build even if nothing is due
+#      SKIP_EPISODES=true  check posts only
 #      DRY_RUN=true    report what's due, change nothing
 #      NOW=<epoch>     override the clock (testing)
 
@@ -37,7 +46,32 @@ http_status() {
   echo "${s:-000}"
 }
 
-due_urls=()
+# The live homepage's HTML, or nothing if it doesn't load. The query string gets
+# past GitHub Pages' 10-minute cache.
+homepage() {
+  local body
+  body=$(curl -sf -L --max-time 20 "$SITE/?nocache=$(date +%s)") || return 1
+  printf '%s' "$body"
+}
+
+# Does this homepage HTML link to the episode? Astro writes & in an href as &amp;.
+links_to() {
+  local escaped
+  escaped=$(sed 's/&/\&amp;/g' <<<"$2")
+  grep -qF -- "href=\"$2\"" <<<"$1" || grep -qF -- "href=\"$escaped\"" <<<"$1"
+}
+
+# A due item is "post <url>" or "episode <link>"; each is live when its URL
+# returns 200 or the homepage links to the episode.
+is_live() {
+  local kind=${1%% *} target=${1#* } home
+  case $kind in
+    post) [ "$(http_status "$target")" = "200" ] ;;
+    episode) home=$(homepage) && links_to "$home" "$target" ;;
+  esac
+}
+
+due=()
 for f in "$POSTS_DIR"/*.md "$POSTS_DIR"/*.mdx "$POSTS_DIR"/*.markdown; do
   [ -e "$f" ] || continue
   base=$(basename "$f")
@@ -64,17 +98,38 @@ for f in "$POSTS_DIR"/*.md "$POSTS_DIR"/*.mdx "$POSTS_DIR"/*.markdown; do
     echo "Live: $url"
   else
     echo "Due, not live yet ($status): $url"
-    due_urls+=("$url")
+    due+=("post $url")
   fi
 done
 
-if (( ${#due_urls[@]} == 0 )) && [ "${FORCE:-false}" != "true" ]; then
+if [ "${SKIP_EPISODES:-false}" != "true" ]; then
+  feeds=$(sed -nE 's/^[[:space:]]*feed: "([^"]+)".*/\1/p' src/data/site.ts)
+  if [ -z "$feeds" ]; then
+    echo "WARN: no podcast feeds found in src/data/site.ts"
+  elif ! home=$(homepage); then
+    echo "WARN: $SITE/ didn't load; skipping the episode check"
+  else
+    # shellcheck disable=SC2086  # one URL per word
+    while IFS=$'\t' read -r link ep_ts title; do
+      [ -n "$link" ] || continue
+      when=$(date -u -d @"$ep_ts" '+%Y-%m-%d %H:%M UTC')
+      if links_to "$home" "$link"; then
+        echo "Episode on the homepage: $title ($when)"
+      else
+        echo "New episode, not on the homepage yet: $title ($when) $link"
+        due+=("episode $link")
+      fi
+    done < <(python3 script/latest-episodes.py "$NOW" "$WINDOW_HOURS" $feeds)
+  fi
+fi
+
+if (( ${#due[@]} == 0 )) && [ "${FORCE:-false}" != "true" ]; then
   echo "Nothing due."
   exit 0
 fi
 
 if [ "${DRY_RUN:-false}" = "true" ]; then
-  echo "DRY_RUN: would start a site build for: ${due_urls[*]:-(forced)}"
+  echo "DRY_RUN: would start a site build for: ${due[*]:-(forced)}"
   exit 0
 fi
 
@@ -91,18 +146,18 @@ if [[ "$code" != 2* ]]; then
   exit 1
 fi
 
-(( ${#due_urls[@]} > 0 )) || exit 0
+(( ${#due[@]} > 0 )) || exit 0
 
 deadline=$(( $(date -u +%s) + WAIT_SECONDS ))
-pending=("${due_urls[@]}")
+pending=("${due[@]}")
 while (( ${#pending[@]} > 0 )); do
   sleep 30
   still=()
-  for url in "${pending[@]}"; do
-    if [ "$(http_status "$url")" = "200" ]; then
-      echo "Live: $url"
+  for item in "${pending[@]}"; do
+    if is_live "$item"; then
+      echo "Live: $item"
     else
-      still+=("$url")
+      still+=("$item")
     fi
   done
   pending=("${still[@]+"${still[@]}"}")
@@ -111,4 +166,4 @@ while (( ${#pending[@]} > 0 )); do
     exit 1
   fi
 done
-echo "All due posts are live."
+echo "Everything due is live."

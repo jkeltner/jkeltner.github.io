@@ -6,7 +6,7 @@
 # GitHub runs the workflow's own cron late or skips it. The publishing logic
 # stays in .github/workflows/publish-scheduled.yml and script/publish-due-posts:
 # this script only asks GitHub to run that workflow, which does nothing when no
-# post is due.
+# post is due and every show's newest episode is already on the homepage.
 #
 # Each attempt adds one line to $LOG, OK or FAIL. A FAIL line carries gh's own
 # message (gh missing or not logged in, no network, a GitHub error, a timeout),

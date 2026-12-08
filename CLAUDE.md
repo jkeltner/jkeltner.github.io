@@ -46,11 +46,15 @@ description: "..."      # optional: social/search summary (default: first paragr
 
 ## Deployment
 
-Push to `main`. `.github/workflows/site.yml` builds and deploys. It also runs daily and after each show's release day, so new podcast episodes reach the homepage (episodes come from the shows' RSS feeds at build time; a feed that fails leaves its panel without episodes instead of failing the build).
+Push to `main`. `.github/workflows/site.yml` builds and deploys.
+
+### New podcast episodes
+
+Episodes come from the shows' RSS feeds (`feed:` in `src/data/site.ts`) at build time, so a new episode reaches the homepage only when the site rebuilds. A feed that fails leaves its panel without episodes instead of failing the build. Nothing needs running by hand: every 15 minutes, `script/publish-due-posts` (the scheduled-post check below) takes each show's newest episode from the last 72 hours (`script/latest-episodes.py`). If the live homepage doesn't link to it yet, it starts `site.yml`, so an episode shows up within about 15 minutes of release. `site.yml`'s own daily and release-day crons are a backup; GitHub runs them hours late.
 
 ### Scheduling a post
 
-Commit the post to `main` with a future `date` (full timestamp and offset). Builds leave it out until its time passes. **Publish scheduled posts** (`.github/workflows/publish-scheduled.yml`) runs `script/publish-due-posts`: when a post's time has passed in the last 72 hours and its URL isn't live, it starts `site.yml` and waits for the URL to return 200. Manual run: Actions → Publish scheduled posts → Run workflow (`dry_run` to report, `force` to rebuild now), or `gh workflow run site.yml`.
+Commit the post to `main` with a future `date` (full timestamp and offset). Builds leave it out until its time passes. **Publish scheduled posts** (`.github/workflows/publish-scheduled.yml`) runs `script/publish-due-posts`: when a post's time has passed in the last 72 hours and its URL isn't live (or a new episode isn't on the homepage), it starts `site.yml` and waits for the URL to return 200. Manual run: Actions → Publish scheduled posts → Run workflow (`dry_run` to report, `force` to rebuild now), or `gh workflow run site.yml`.
 
 What starts that workflow:
 

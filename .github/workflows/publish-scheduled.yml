@@ -5,6 +5,10 @@ name: Publish scheduled posts
 # site workflow, then verifies the post URL is live. A failed run means a
 # scheduled post did NOT go live; GitHub emails the failure.
 #
+# It does the same for podcast episodes: when a show's newest episode (from its
+# RSS feed) isn't linked from the live homepage yet, it starts the site build
+# and waits for the link to appear.
+#
 # Main trigger: a launchd agent on the Mac mini starts this every 15 minutes
 # (script/launchd/). The cron below is the backup for when the mini is down.
 # GitHub runs it late or skips it (about 2-4 runs a day in late 2026); the
@@ -40,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - name: Publish due posts
+      - name: Publish due posts and new episodes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           FORCE: ${{ inputs.force || 'false' }}

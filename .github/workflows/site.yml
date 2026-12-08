@@ -3,7 +3,11 @@
 #
 # Runs on every push to main, on demand (Actions → Site → Run workflow, or
 # `gh workflow run site.yml`), from script/publish-due-posts when a scheduled
-# post comes due, and on a schedule so new podcast episodes reach the homepage.
+# post comes due or a new podcast episode isn't on the homepage yet, and on a
+# schedule. The schedule is only a backup for episodes: GitHub runs these crons
+# hours late (on 2026-12-08 the Tuesday run hadn't started six hours after it
+# was due), so publish-due-posts, started every 15 minutes from the Mac mini, is
+# what catches new episodes.
 name: Site
 
 on:
